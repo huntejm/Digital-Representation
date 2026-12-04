@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Race through two courses and review 40 STEM Robotics I questions.">
+<title>Circuit Cup | STEM Robotics I Review</title>
+<style>
+:root{color-scheme:dark;--bg:#141526;--panel:#1e2036;--line:#383a56;--white:#f8f7ff;--muted:#bcbed6;--acid:#dcff54;--violet:#a691ff;--focus:#d9ff5b;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--white);min-height:100vh;background-color:var(--bg);background-image:linear-gradient(transparent 47px,#ffffff04 48px),linear-gradient(90deg,transparent 47px,#ffffff04 48px);background-size:48px 48px}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.top{height:68px;border-bottom:1px solid #ffffff18;background:#151628}
+.bar,.shell{max-width:1200px;margin:auto;padding:0 28px}
+.bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{background:none;border:0;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:17px;font-weight:950;font-style:italic;letter-spacing:-.045em;padding:8px 0}
+.brand-light{color:var(--acid);margin-left:-4px}
+.flag,.small-flag{display:inline-block;width:25px;height:20px;transform:skew(-12deg);background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/12px 12px;color:var(--acid);clip-path:polygon(0 0,100% 0,100% 88%,0 88%)}
+.small-flag{width:17px;height:13px;background-size:8px 8px;color:#1b2412}
+nav{display:flex;gap:4px;background:#202138;border:1px solid #ffffff12;border-radius:10px;padding:4px}
+nav button,.sound{background:transparent;border:0;color:var(--muted);border-radius:6px;padding:7px 13px;font-size:14px;font-weight:700}
+nav button.current{background:#373553;color:#fff}
+.sound{padding:8px 0 8px 10px;color:#e5e1f8}
+.sound:hover,nav button:hover{color:white}
+.shell{padding-top:24px;padding-bottom:25px}
+.hero{height:clamp(280px,28.2vw,334px);position:relative;isolation:isolate;overflow:hidden;border:1px solid #686489;border-radius:18px;background:#604884}
+.hero canvas,.hero-shade{position:absolute;width:100%;height:100%;inset:0}
+.hero canvas{object-fit:cover}
+.hero-shade{background:linear-gradient(90deg,#17172bef 1%,#1b1634ed 18%,#201a36ae 41%,#25203a29 66%,transparent 83%),linear-gradient(0deg,#15152a69,transparent 47%)}
+.hero-copy{position:relative;padding:clamp(25px,4vw,52px) clamp(25px,4.4vw,54px)}
+.eyebrow{font-size:12px;font-weight:850;letter-spacing:.12em;color:#e6ddff;margin:0;text-transform:uppercase}
+.hero .eyebrow{display:flex;align-items:center;gap:8px}
+.eyebrow span,.hero-caption i{height:7px;width:7px;background:var(--acid);display:inline-block;border-radius:2px;transform:rotate(45deg);flex:none}
+.hero h1{font-size:clamp(43px,7.4vw,95px);line-height:.92;letter-spacing:-.075em;font-style:italic;font-weight:1000;margin:15px 0 11px;text-shadow:0 6px 0 #1a142f;white-space:nowrap;width:max-content}
+.hero h1 em{color:var(--acid);font:inherit}
+.tagline{font-size:16px;line-height:1.45;color:#f2eafa;margin:0 0 19px;font-weight:550}
+.primary,.secondary{border-radius:9px;padding:11px 16px;border:1px solid transparent;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.primary{color:#1d2514;background:var(--acid);border-color:#e8ff9a;box-shadow:0 3px 0 #809b32}
+.primary:hover{background:#edff9c}
+.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #809b32}
+.secondary{background:#292b44;color:#faf9ff;border-color:#494b69}
+.secondary:hover{background:#3c3e5a}
+.hero-caption{position:absolute;right:17px;bottom:16px;border:1px solid #ffffff40;background:#181829df;border-radius:5px;padding:7px 9px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:850;letter-spacing:.09em}
+.hero-caption i{background:#ffac61}
+.picks{margin-top:20px;display:grid;grid-template-columns:37% 1fr;gap:20px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.section-head h2{font-size:20px;line-height:1.2;letter-spacing:-.022em;margin:0}
+.section-head small{font-size:13px;color:var(--muted);font-weight:650;white-space:nowrap}
+.track-list,.driver-list{display:grid;gap:8px}
+.track-list{grid-template-columns:1fr}
+.driver-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.track-card,.driver-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-align:left;padding:0;transition:border-color .15s,background .15s;min-width:0}
+.track-card:hover,.driver-card:hover{background:#292b45;border-color:#9e91d5}
+.track-card[aria-pressed=true],.driver-card[aria-pressed=true]{border-color:var(--acid);box-shadow:inset 0 0 0 1px #ddff5452;background:#2b3040}
+.track-card:focus-visible,.driver-card:focus-visible{outline-offset:1px}
+.track-card{display:grid;grid-template-columns:36% 1fr;align-items:stretch;min-height:85px}
+.track-card canvas{width:100%;height:100%;max-height:113px;object-fit:cover;display:block}
+.track-card .card-text{padding:12px 9px 12px 13px;align-self:center}
+.card-text strong,.driver-card strong{display:block;font-size:15px;line-height:1.12}
+.card-text small,.driver-card small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.18}
+.driver-card{text-align:center;min-height:85px;padding:1px 2px 7px}
+.driver-card canvas{width:100%;height:46px;display:block;margin:0 auto 1px;object-fit:contain}
+.driver-card strong{font-size:14px}
+.driver-card small{margin-top:2px;font-size:12px}
+.selected-mark{display:none;position:absolute;top:5px;right:5px;color:#1f2a13;background:var(--acid);width:16px;height:16px;border-radius:50%;font-size:12px;font-weight:950;text-align:center;line-height:16px}
+[aria-pressed=true]>.selected-mark{display:block}
+.track-card .selected-mark{top:6px;right:6px}
+.setup-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff1a;margin-top:15px;gap:12px;color:var(--muted);font-size:13px}
+.setup-footer p{margin:11px 0 0;line-height:1.9}
+.assist{margin-top:10px;white-space:nowrap;font-weight:650;display:flex;gap:7px;align-items:center}
+.assist input{accent-color:var(--acid);width:17px;height:17px;margin:0;cursor:pointer}
+kbd{border:1px solid #535471;background:#24263e;padding:2px 5px;border-radius:4px;margin-right:4px;color:#f4efff;font-family:inherit;font-size:12px;font-weight:800}
+.separator{margin:0 7px}
+.race-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.race-header h1{font-size:clamp(23px,4vw,33px);margin:2px 0 0;letter-spacing:-.045em}
+.race-frame{position:relative;overflow:hidden;border:1px solid #756ca2;border-radius:14px;background:#33314d}
+#road{display:block;width:100%;height:auto;max-height:67vh;object-fit:fill}
+.hud{position:absolute;top:12px;left:13px;right:13px;display:flex;gap:6px;pointer-events:none}
+.hud-item,.speed{background:#18182de8;border:1px solid #ffffff57;border-radius:8px;padding:6px 10px;min-width:75px}
+.hud-item.right{margin-left:auto}
+.hud-item strong,.speed strong{font-weight:950;font-style:italic;color:var(--acid);font-size:clamp(18px,3vw,28px);line-height:1.1;display:block}
+.hud-item small,.item-pocket small,.results-grid small{font-size:11px;letter-spacing:.10em;font-weight:850;color:#e0daf3;display:block}
+#miniMap{position:absolute;bottom:10px;right:10px;width:clamp(70px,12vw,130px);height:auto;background:#171a2bdc;border:1px solid #ffffff5e;border-radius:7px}
+.speed{position:absolute;left:10px;bottom:10px;color:white;font-size:12px}
+.speed strong{display:inline}
+.countdown,.race-toast{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;text-align:center;font-weight:950}
+.countdown{top:33%;font-size:clamp(40px,10vw,115px);line-height:1;font-style:italic;color:var(--acid);text-shadow:4px 5px #20193e}
+.race-toast{top:11%;background:#282144e8;border-radius:8px;padding:7px 11px;border:1px solid #cdb8ff;color:#fff;min-width:max-content;font-size:14px}
+.race-toast:empty{display:none}
+.race-actions{display:flex;align-items:center;gap:12px;margin-top:10px}
+.race-actions p{margin:0;color:var(--muted);font-size:14px}
+.item-pocket{min-width:126px;display:flex;align-items:center;text-align:left;gap:9px;background:#282943;border:1px solid #666487;border-radius:9px;padding:7px 10px}
+.item-pocket:not(:disabled){border-color:var(--acid);background:#343b34}
+#itemGlyph{color:var(--acid);font-size:24px;font-weight:900;line-height:1}
+.touch{display:none;gap:5px;margin-left:auto}
+.touch button{background:#30314c;border:1px solid #7174a0;border-radius:6px;min-width:39px;min-height:42px;touch-action:none;font-weight:900}
+.touch button:active{background:#57624b}
+.garage-banner{padding:26px 28px;border:1px solid #625b95;border-radius:15px;background:repeating-linear-gradient(125deg,transparent 0 60px,#ffffff04 61px 63px),linear-gradient(115deg,#37215c,#292948 65%,#3b4938)}
+.garage-banner h1{font-size:clamp(30px,5vw,61px);letter-spacing:-.055em;margin:4px 0;color:var(--acid);font-style:italic}
+.garage-banner p:last-child{margin:4px 0 0}
+.garage-content{max-width:870px;margin:15px auto}
+.study-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.study-top label,.study-top strong{font-size:14px}
+select{color:white;background:#282a41;border:1px solid #676889;border-radius:7px;padding:8px;margin-left:5px;max-width:100%}
+dialog{width:min(740px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid #7b729e;border-radius:14px;color:var(--white);background:#1e2036;padding:0;box-shadow:0 24px 90px #0809169e}
+dialog::backdrop{background:#0b0b20b5;backdrop-filter:blur(3px)}
+.dialog-pad,.question-inner{padding:clamp(15px,3vw,25px)}
+.dialog-pad h2{font-size:31px;letter-spacing:-.04em;margin:5px 0 10px}
+.dialog-pad p{line-height:1.4}
+#studyQuestion{background:#1c1e34;border:1px solid #494a65;border-radius:11px}
+.question-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;color:#e3d4ff}
+.question-head strong{font-size:13px;text-transform:uppercase;letter-spacing:.085em}
+.question-head span{color:var(--muted);font-size:13px}
+.prompt{font-size:clamp(17px,2.5vw,23px);letter-spacing:-.02em;line-height:1.3;margin:11px 0 12px}
+pre{padding:8px 10px;margin:0 0 12px;background:#101224;color:#eef3ff;border-radius:5px;overflow:auto;font:13px/1.32 ui-monospace,monospace;white-space:pre-wrap}
+.answers{display:grid;gap:6px}
+.answer{display:grid;grid-template-columns:23px 1fr;gap:9px;align-items:center;width:100%;text-align:left;border:1px solid #4f5070;background:#272940;border-radius:8px;padding:6px 9px;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.answer span:first-child{display:grid;place-items:center;min-height:23px;border-radius:5px;background:#39395a;font-size:12px;font-weight:900}
+.answer:not(:disabled):hover{background:#383a58;border-color:#ac99fa}
+.answer.correct{background:#354730;border-color:#a5de67}
+.answer.wrong{background:#542b41;border-color:#ff9faa}
+.feedback{margin-top:10px;padding:9px 11px;background:#15172a;border-radius:8px;border-left:3px solid var(--violet);font-size:14px;line-height:1.37}
+.feedback strong{display:block;margin-bottom:3px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.results-grid>div{background:#2c2c46;border-radius:8px;padding:8px}
+.results-grid strong{display:block;color:var(--acid);font-size:clamp(19px,4vw,29px);margin-top:4px}
+#missed{font-size:14px;color:#e0def4;max-height:31vh;overflow:auto}
+#missed li{margin:7px 0}
+#missed ul{padding-left:20px}
+@media (pointer:coarse){.touch{display:flex}}
+@media(max-width:760px){.bar,.shell{padding-left:13px;padding-right:13px}.picks{grid-template-columns:1fr}.track-list{grid-template-columns:1fr 1fr}.hero-shade{background:linear-gradient(90deg,#17172bf0,#1b1634bb 53%,#201a3633)}.hero canvas{object-position:61% center}.hero h1{font-size:clamp(37px,9vw,72px)}.race-actions{flex-wrap:wrap}.touch{margin-left:0}}
+@media(max-width:455px){.bar{gap:5px}.brand{font-size:14px}.flag{width:16px;height:14px;background-size:8px 8px}nav button{font-size:12px;padding:6px}.sound span{display:none}.hero-caption{display:none}.hero-copy{padding-left:17px;padding-right:12px}.track-card{grid-template-columns:29% 1fr}.track-card .card-text{padding:8px 7px}.card-text strong{font-size:13px}.driver-card small,.card-text small{font-size:11px}.setup-footer{align-items:flex-start}.assist{white-space:normal}.section-head h2{font-size:18px}.section-head small{font-size:12px}.hero .eyebrow{font-size:10px}.primary,.secondary{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.race-layout{display:grid;grid-template-columns:minmax(0,1fr) 172px;gap:10px;align-items:start}
+.race-field{padding:10px;background:#1e2036;border:1px solid #555174;border-radius:12px}
+.race-field h2{margin:0 0 8px;font-size:14px;letter-spacing:.02em}
+.race-field ol{padding:0;margin:0;list-style:none;display:grid;gap:4px}
+.field-row{display:grid;grid-template-columns:13px 11px 1fr auto;gap:6px;align-items:center;padding:5px 4px;border:1px solid #383a56;border-radius:5px;background:#252740;font-size:13px;font-weight:750;line-height:1.25}
+.field-row.you{background:#373c2d;border-color:#b2d747}
+.field-position{color:#cecade;text-align:center;font-size:11px}
+.field-dot{width:9px;height:9px;border-radius:50%;background:var(--driver)}
+.field-effect{color:#e6ff81;font-size:15px;text-align:center;line-height:1}
+.field-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.race-toast{top:15%;min-width:0;width:max-content;max-width:87%}
+.answer.retry-miss{opacity:.72}
+.retry-note{padding:8px 11px;margin:8px 0 0;border-radius:6px;background:#3c3043;color:#ffe1b8;font-size:14px}
+.reward-rival{padding-top:6px;color:#e6d6ff}
+@media(max-width:710px){
+ .race-layout{grid-template-columns:1fr;gap:7px}
+ .race-field{padding:7px}
+ .race-field ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .race-field h2{margin-bottom:5px;font-size:12px}
+ .field-row{grid-template-columns:10px 7px 1fr auto;gap:3px;font-size:11px;padding:4px 2px}
+ .field-dot{width:6px;height:6px}
+ .field-effect{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <button class="brand" id="home" aria-label="Circuit Cup race setup"><span class="flag" aria-hidden="true"></span> CIRCUIT<span class="brand-light">CUP</span></button>
+    <nav aria-label="Game mode"><button id="raceTab" class="current" aria-current="page">Race setup</button><button id="garageTab">Question garage</button></nav>
+    <button id="sound" class="sound" aria-pressed="false" aria-label="Sound effects">♪ <span>Sound off</span></button>
+  </div>
+</header>
+<main class="shell">
+  <section id="setup">
+    <div class="hero">
+      <canvas id="heroArt" width="1140" height="334" aria-hidden="true"></canvas>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> STEM ROBOTICS I · SEMESTER REVIEW</p>
+        <h1>CIRCUIT <em>CUP</em></h1>
+        <p class="tagline">Race the field. Earn items at review gates.<br>Throw discs, drop peels, and watch for ink.</p>
+        <button class="primary" id="launch">Start race <span class="small-flag" aria-hidden="true"></span></button>
+      </div>
+      <div class="hero-caption"><i></i> EMBER CANYON</div>
+    </div>
+    <div class="picks">
+      <section aria-labelledby="trackTitle">
+        <div class="section-head"><h2 id="trackTitle">Choose a course</h2><small>3 laps each</small></div>
+        <div id="trackList" class="track-list" role="group" aria-labelledby="trackTitle"></div>
+      </section>
+      <section aria-labelledby="driverTitle">
+        <div class="section-head"><h2 id="driverTitle">Pick your driver</h2><small>8 unique vehicles</small></div>
+        <div id="driverList" class="driver-list" role="group" aria-labelledby="driverTitle"></div>
+      </section>
+    </div>
+    <div class="setup-footer">
+      <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive <span class="separator">·</span> <kbd>Space</kbd> Use item <span class="separator">·</span> <kbd>Esc</kbd> Pause</p>
+      <label class="assist"><input id="assist" type="checkbox"> Auto-accelerate</label>
+    </div>
+  </section>
+
+  <section id="raceView" hidden aria-label="Race">
+    <div class="race-header"><div><p class="eyebrow">CIRCUIT CUP</p><h1 id="raceTitle"></h1></div><button class="secondary" id="pause">Pause</button></div>
+    <div class="race-layout">
+    <div class="race-frame">
+      <canvas id="road" width="1120" height="620" aria-label="Third-person race view"></canvas>
+      <div class="hud">
+        <div class="hud-item"><small>PLACE</small><strong id="place">8 / 8</strong></div>
+        <div class="hud-item"><small>LAP</small><strong id="lap">1 / 3</strong></div>
+        <div class="hud-item right"><small>REVIEW</small><strong id="raceScore">0 / 0</strong></div>
+      </div>
+      <canvas id="miniMap" width="152" height="110" aria-label="Course map"></canvas>
+      <div id="toast" class="race-toast" role="status"></div>
+      <div id="countdown" class="countdown" aria-hidden="true"></div>
+      <div class="speed"><strong id="speed">0</strong><span> km/h</span></div>
+    </div>
+    <aside class="race-field" aria-labelledby="fieldTitle"><h2 id="fieldTitle">Race standings</h2><ol id="field"></ol></aside>
+    </div>
+    <div class="race-actions"><button class="item-pocket" id="itemButton" disabled><span id="itemGlyph" aria-hidden="true">◇</span><span><small>ITEM · SPACE</small><b id="itemName">Empty</b></span></button><p id="itemDetails">Answer at an item gate to equip yourself and one rival.</p><div class="touch" aria-label="Driving controls"><button data-drive="left" aria-label="Steer left">◀</button><button data-drive="right" aria-label="Steer right">▶</button><button data-drive="brake" aria-label="Brake">−</button><button data-drive="gas" aria-label="Accelerate">+</button></div></div>
+  </section>
+
+  <section id="garage" hidden>
+    <div class="garage-banner"><p class="eyebrow">SEMESTER FINAL · PRACTICE</p><h1>Question garage</h1><p>Practice the 25 semester exam questions in order, followed by 15 extra questions, or choose one topic.</p></div>
+    <div class="garage-content">
+      <div class="study-top">
+        <label for="topic">Topic <select id="topic"><option value="all">All 40 questions</option></select></label>
+        <strong id="studyScore">0 correct · 0 answered</strong>
+      </div>
+      <div id="studyQuestion"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="questionDialog"><div id="raceQuestion"></div></dialog>
+<dialog id="pauseDialog"><div class="dialog-pad"><p class="eyebrow">CIRCUIT CUP</p><h2>Race paused</h2><p>Resume your race, restart this course, or return to setup.</p><div class="dialog-actions"><button class="primary" id="resume">Resume</button><button class="secondary" id="restart">Restart race</button><button class="secondary" id="quit">Race setup</button></div></div></dialog>
+<dialog id="resultsDialog"><div class="dialog-pad"><p class="eyebrow" id="resultsCourse"></p><h2 id="resultsTitle">Race complete</h2><div class="results-grid"><div><small>FINISH</small><strong id="resultPlace"></strong></div><div><small>RACE TIME</small><strong id="resultTime"></strong></div><div><small>REVIEW SCORE</small><strong id="resultScore"></strong></div></div><div id="missed"></div><div class="dialog-actions"><button class="primary" id="nextTrack">Race other course</button><button class="secondary" id="again">Race again</button><button class="secondary" id="resultHome">Race setup</button></div></div></dialog>
+<script>
+const sections = ["Engineering design", "Robot systems & actuators", "Motor specifications & current", "Torque", "Distance & speed", "Gear ratios & turns", "Gearing for speed or torque", "Lab safety"];
+const question = (section, concept, prompt, correct, distractors, explanation, code = "") =>
+  ({ section, concept, prompt, correct, distractors, explanation, code });
+const bank = [
+  question(0, "Exam question 1", "What is the main purpose of engineering?", "Apply scientific and mathematical knowledge to solve practical problems.", ["Classify organisms by their shared characteristics.", "Record natural events to describe how often they occur.", "Identify the chemical composition of a sample."], "Engineering applies science and math to meet a practical need."),
+  question(0, "Exam question 2", "Which sequence describes the part of the engineering design process that teams repeat to refine a solution?", "Create, test, improve", ["Research, present, publish", "Define, approve, deliver", "Estimate, purchase, assemble"], "Each test gives the team evidence for the next design change."),
+  question(0, "Exam question 3", "Which notebook entry would best help a team decide what to try next?", "The change tested, its result, and a proposed next step", ["The date, the team name, and the meeting location", "A parts list copied at the start of the project", "A sketch of the final design without test results"], "Recording the change and result helps the next team member choose a test."),
+  question(1, "Exam question 4", "Which list names the four major robot systems discussed in the VEX curriculum?", "Frame, control system, manipulator, drivetrain", ["Frame, chassis, base, drivetrain", "Battery, controller, cable, connector", "Wheel, gear, axle, bearing"], "The frame supports the robot, the control system runs it, the manipulator handles objects, and the drivetrain moves it."),
+  question(1, "Exam question 5", "Which component executes the program that controls a VEX EDR robot?", "Cortex microcontroller", ["Drive motor", "Battery pack", "Gear train"], "The Cortex runs the instructions and sends commands to the motors."),
+  question(1, "Exam question 6", "Besides turning drive wheels, what can an electric motor do on a robot?", "Raise a manipulator arm", ["Store the control program", "Measure the distance to an obstacle by itself", "Supply electrical energy to the battery"], "A motor can turn a shaft connected to a lift arm."),
+  question(2, "Exam question 7", "Which motor specification describes the turning force, measured as torque, at the point when a load prevents the shaft from turning?", "Stall torque", ["Free speed", "Stall current", "Free current"], "Stall torque describes the turning effort when the shaft is held stationary."),
+  question(2, "Exam question 8", "What is a motor’s rotational speed with no external load called?", "Free speed", ["Stall speed", "Gear ratio", "Stall torque"], "Free speed is the shaft speed with no external load."),
+  question(2, "Exam question 9", "Why compare the motors’ expected current draw with the battery’s current rating?", "To check whether the battery can supply the current the motors need", ["To determine how many teeth a drive gear has", "To calculate the distance traveled in one wheel rotation", "To find the direction the output shaft will turn"], "The battery must supply enough current for the motors operating together."),
+  question(1, "Exam question 10", "Which item is an actuator that can power a manipulator?", "393 two-wire motor", ["Pinching claw", "Scoop", "Plow"], "The motor converts electrical energy into motion to drive the manipulator."),
+  question(3, "Exam question 11", "A lift arm holds a load 0.20 m from its pivot. A 10 N force acts perpendicular to the arm. What torque does the load exert about the pivot?", "2 N·m", ["0.02 N·m", "10.2 N·m", "50 N·m"], "Multiply perpendicular force by distance from the pivot. 10 N × 0.20 m = 2 N·m."),
+  question(4, "Exam question 12", "A robot travels at a constant 30 cm/s for 4 seconds. How far does it travel?", "120 cm", ["7.5 cm", "26 cm", "34 cm"], "Distance equals speed times time. 30 cm/s × 4 s = 120 cm."),
+  question(4, "Exam question 13", "A robot covers 180 cm in 6 seconds. What is its average speed?", "30 cm/s", ["6 cm/s", "174 cm/s", "1,080 cm/s"], "Divide total distance by elapsed time. 180 cm ÷ 6 s = 30 cm/s."),
+  question(5, "Exam question 14", "A 12-tooth input gear drives an 84-tooth output gear. What is the simplified ratio of input teeth to output teeth?", "1:7", ["1:6", "6:1", "7:1"], "Write input teeth first and divide both counts by 12. 12:84 becomes 1:7."),
+  question(5, "Exam question 15", "A 36-tooth gear drives another 36-tooth gear. What is their simplified tooth-count ratio?", "1:1", ["1:2", "2:1", "1:36"], "Both gears have the same tooth count, so 36:36 simplifies to 1:1."),
+  question(5, "Exam question 16", "A 12-tooth input gear drives a 36-tooth idler, which drives a 16-tooth output gear. What is the ratio of input teeth to output teeth?", "3:4", ["1:3", "9:4", "4:3"], "A simple idler passes motion along. Use the first and last tooth counts. 12:16 simplifies to 3:4."),
+  question(5, "Exam question 17", "A 12-tooth driver turns four times. How many turns does the meshing 36-tooth gear make?", "1⅓ turns", ["¾ turn", "4 turns", "12 turns"], "Four driver turns move 48 teeth past the contact point. 48 ÷ 36 = 1⅓ turns."),
+  question(6, "Exam question 18", "A 40-tooth input gear drives a 16-tooth output gear. Compared with the input, what does this arrangement increase at the output?", "Rotational speed", ["Torque", "Both speed and torque", "Neither speed nor torque"], "Each input turn advances 40 teeth, turning the 16-tooth output 2.5 times."),
+  question(6, "Exam question 19", "A 16-tooth input gear drives a 40-tooth output gear. Compared with the input, what does this arrangement increase at the output?", "Torque", ["Rotational speed", "Both speed and torque", "Neither speed nor torque"], "The larger output gear turns more slowly and delivers greater torque."),
+  question(6, "Exam question 20", "A motor can lift 2 lb using a drum on its shaft. A 5-tooth motor gear now drives a 20-tooth gear attached to the same drum. Ignoring friction, what load can it lift?", "8 lb", ["0.5 lb", "2 lb", "4 lb"], "The 20-tooth output has four times the teeth of the driver. With the same drum the ideal load is 4 × 2 lb = 8 lb."),
+  question(7, "Exam question 21", "Several teams are waiting to use the arena. Where should students wait for their turn?", "In the teacher-designated waiting area", ["In the exit doorway where they can see the field", "In the aisle beside the driver", "Inside an unused corner of the arena"], "Waiting in the designated area keeps the field, aisles, and exits clear."),
+  question(7, "Exam question 22", "Your hair hangs near the gears when you lean over a robot. What should you do before work begins?", "Tie it back so it cannot reach the gears.", ["Wear a headband and leave the ends loose.", "Lean in only when the gears are turning slowly.", "Ask a teammate to watch your hair while you work."], "Securing the full length of loose hair keeps it away from moving parts."),
+  question(7, "Exam question 23", "A game piece blocks a moving robot. When may you reach into the arena to remove it?", "After the driver stops the robot and you receive clearance to enter.", ["When the robot turns away from the piece.", "When you can reach it from the opposite side.", "While another student watches the wheels."], "Wait until the driver has stopped the robot and you have clearance to enter."),
+  question(7, "Exam question 24", "A teammate is about to do a task that requires safety glasses. You are helping beside them. When should you put yours on?", "Before the task begins.", ["When it is your turn to use the tool.", "When you first see debris.", "After your teammate finishes the first step."], "Helpers beside the task need eye protection in place before work starts."),
+  question(7, "Exam question 25", "Your team has finished using a hex driver. Where should you put it during cleanup?", "In its assigned tool storage spot", ["In the parts bin with the screws", "On the arena wall beside the robot", "At the edge of the workbench for the next team"], "Returning the driver to its assigned spot makes it easy to account for during cleanup."),
+  question(0, "Practice question 1", "A prototype claw drops a block during testing. What should the team do next?", "Use the test result to revise the claw and test it again.", ["Declare the design complete.", "Repeat the test without recording results or making changes.", "Discard the results and start an unrelated project."], "Testing showed which part needs improvement. Retesting checks whether the change helped."),
+  question(0, "Practice question 2", "Which notebook entry gives another team enough information to repeat a test?", "With the arm at 20 cm, it lifted 3 N. Next, try 15 cm with the same load.", ["We worked on the arm today.", "The team thinks the robot looks better.", "The test took place on Tuesday."], "The first entry records the setup, result, and planned change."),
+  question(1, "Practice question 3", "Which robot system does a claw belong to?", "Manipulator", ["Drivetrain", "Frame", "Control system"], "The claw handles objects, which is the manipulator’s job."),
+  question(2, "Practice question 4", "A motor data sheet lists free speed and stall torque. Which value tells you how fast the unloaded shaft spins?", "Free speed", ["Stall torque", "Stall current", "Gear tooth count"], "Free speed measures rotation with no external load on the shaft."),
+  question(2, "Practice question 5", "Three motors each need 1.5 A at the same time. How much current must the battery supply for those motors?", "4.5 A", ["1.5 A", "0.5 A", "3 A"], "Add the current drawn by the three motors. 1.5 + 1.5 + 1.5 = 4.5 A."),
+  question(3, "Practice question 6", "A 6 N force acts perpendicular to a lift arm 0.30 m from its pivot. What torque does it produce?", "1.8 N·m", ["20 N·m", "6.3 N·m", "0.05 N·m"], "Multiply the perpendicular force by its distance from the pivot. 6 × 0.30 = 1.8."),
+  question(4, "Practice question 7", "A robot travels at 25 cm/s for 8 seconds. How far does it travel?", "200 cm", ["33 cm", "3.125 cm", "17 cm"], "Each second adds 25 cm. Eight seconds gives 8 × 25 = 200 cm."),
+  question(4, "Practice question 8", "A robot covers 240 cm in 12 seconds. What is its average speed?", "20 cm/s", ["12 cm/s", "228 cm/s", "2,880 cm/s"], "Average speed equals distance divided by elapsed time. 240 ÷ 12 = 20."),
+  question(5, "Practice question 9", "An 18-tooth input drives a 30-tooth idler and a 54-tooth output. What is the simplified ratio of input teeth to output teeth?", "1:3", ["3:1", "3:5", "5:9"], "Use the first and last gears. Divide 18 and 54 by 18 to get 1:3."),
+  question(5, "Practice question 10", "A 12-tooth driver turns six times. How many turns does a meshing 24-tooth gear make?", "3 turns", ["6 turns", "12 turns", "2 turns"], "Six turns advance 72 teeth. The output turns 72 ÷ 24 = 3 times."),
+  question(6, "Practice question 11", "A robot needs more turning force at its lift drum. Which gear pair increases output torque?", "12-tooth driver and 36-tooth output", ["36-tooth driver and 12-tooth output", "Two 12-tooth gears", "Two 36-tooth gears"], "A larger output gear trades speed for greater torque."),
+  question(6, "Practice question 12", "A motor lifts 3 lb with a drum directly on its shaft. A 12-tooth motor gear now drives a 36-tooth gear on the same drum. Ignoring friction, what load can it lift?", "9 lb", ["1 lb", "6 lb", "36 lb"], "The output gear triples torque. With the same drum, the ideal load triples to 9 lb."),
+  question(7, "Practice question 13", "A robot has stopped beside a loose game piece. You have not received clearance to enter. What should you do?", "Stay outside the arena and wait for clearance.", ["Step in while the wheels are still.", "Reach in if the driver looks at you.", "Ask a teammate to grab it quickly."], "A stopped robot is only one condition for entry. You also need clearance."),
+  question(7, "Practice question 14", "You are holding parts for a teammate during a task that requires safety glasses. When do you put yours on?", "Before either of you starts the task.", ["When the tool changes hands.", "Only if a part slips.", "After the first piece is finished."], "A nearby helper needs eye protection for the entire task."),
+  question(7, "Practice question 15", "During cleanup you find a hex driver in the screw bin. Where does it belong?", "In the designated tool storage spot.", ["In the arena waiting area.", "On the edge of the workbench.", "Under the loose screws."], "Tools go back to their assigned places so the team can account for them.")
+].map((entry, id) => ({...entry, id: id + 1}));
+</script>
+<script>
+const drivers = [
+  {name:"Nova", vehicle:"Comet Kart", color:"#cfff51", glow:"#6d9335", style:0, speed:1.00, accel:1.06, steer:1.08},
+  {name:"Axel", vehicle:"Bolt Buggy", color:"#ff755a", glow:"#c32b5a", style:1, speed:1.04, accel:.94, steer:1.00},
+  {name:"Byte", vehicle:"Circuit Trike", color:"#5ee8ff", glow:"#268eca", style:2, speed:.97, accel:1.19, steer:1.05},
+  {name:"Juniper", vehicle:"Trail Hopper", color:"#ffbf54", glow:"#a96933", style:3, speed:1.01, accel:1.03, steer:1.12},
+  {name:"Echo", vehicle:"Signal Skimmer", color:"#cba4ff", glow:"#7251be", style:4, speed:1.04, accel:1.03, steer:.92},
+  {name:"Pixel", vehicle:"Bit Blitz", color:"#ff92d8", glow:"#a73ba9", style:5, speed:.99, accel:1.07, steer:1.14},
+  {name:"Quinn", vehicle:"Glacier GT", color:"#a3caff", glow:"#415adb", style:6, speed:1.06, accel:.91, steer:.96},
+  {name:"Rivet", vehicle:"Turbo Hauler", color:"#ffd77f", glow:"#bc5351", style:7, speed:1.02, accel:.98, steer:.98}
+];
+const tracks = [
+  {name:"Ember Canyon", blurb:"Desert sweepers · Classic", caption:"CANYON CIRCUIT", accent:"#ffac61", laps:3, count:420,
+    sky:["#7463b6","#e394ae","#ffd19f"], ground:["#b46764","#c6766a"], rock:["#9b5260","#a35b68","#57374f"],
+    asphalt:["#424258","#4a465c"], edge:["#ffdd9c","#d76f67"], points:[[.16,.73],[.1,.48],[.17,.23],[.40,.16],[.63,.21],[.86,.35],[.88,.54],[.7,.61],[.57,.66],[.56,.84],[.38,.9]],
+    gates:[.25,.70], pad:[.265,.51,.70,.93], topics:[0,1,2,3,4]},
+  {name:"Neon Harbor", blurb:"Night docks · Technical", caption:"HARBOR CIRCUIT", accent:"#62eaff", laps:3, count:400,
+    sky:["#19183e","#4a347a","#b963ae"], ground:["#352b59","#41305e"], rock:["#313263","#4f4290","#242544"],
+    asphalt:["#282d51","#30365c"], edge:["#71edff","#a465db"], points:[[.13,.78],[.08,.54],[.15,.29],[.34,.14],[.51,.17],[.52,.39],[.67,.44],[.79,.26],[.9,.33],[.92,.59],[.81,.76],[.63,.78],[.52,.68],[.37,.78],[.31,.91]],
+    gates:[.28,.73], pad:[.27,.50,.72,.94], topics:[5,6,7]}
+];
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi,n));
+const mod = (n,m) => ((n%m)+m)%m;
+const mix = (a,b,t) => a+(b-a)*t;
+const SEGMENT = 224;
+const ROAD = 1120;
+const hash = n => mod(Math.sin(n*78.233 + 21.73)*43758.5453,1);
+
+function poly(c, fill, ...points) {
+  c.fillStyle = fill; c.beginPath();
+  c.moveTo(points[0][0],points[0][1]);
+  for (const point of points.slice(1)) c.lineTo(...point);
+  c.closePath(); c.fill();
+}
+function round(c,x,y,w,h,r,color) {
+  c.fillStyle=color; c.beginPath(); c.roundRect(x,y,w,h,r); c.fill();
+}
+function ellipse(c,x,y,rx,ry,color) {
+  c.fillStyle=color; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,Math.PI*2); c.fill();
+}
+function gradient(c,x1,y1,x2,y2,...colors) {
+  const fill=c.createLinearGradient(x1,y1,x2,y2);
+  colors.forEach((color,i)=>fill.addColorStop(i/(colors.length-1),color));
+  return fill;
+}
+function catmull(a,b,c,d,t) {
+  return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
+}
+function loadTrack(track,index) {
+  const points=track.points;
+  const dense=[];
+  let distance=0;
+  for(let i=0;i<=points.length*32;i++) {
+    const middle=Math.floor(i/32), t=(i%32)/32;
+    const neighbors=[-1,0,1,2].map(offset=>points[mod(middle+offset,points.length)]);
+    const p=[0,1].map(axis=>catmull(...neighbors.map(n=>n[axis]),t));
+    const last=dense.at(-1);
+    if(last) distance+=Math.hypot(p[0]-last.x,p[1]-last.y);
+    dense.push({x:p[0],y:p[1],distance});
+  }
+  let cursor=1;
+  const map=Array.from({length:track.count},(_,i)=>{
+    const target=distance*i/track.count;
+    while(dense[cursor].distance<target) cursor++;
+    const previous=dense[cursor-1], next=dense[cursor], t=(target-previous.distance)/(next.distance-previous.distance);
+    return {x:mix(previous.x,next.x,t),y:mix(previous.y,next.y,t)};
+  });
+  const segments=map.map((p,i)=>{
+    const before=map[mod(i-10,map.length)], after=map[mod(i+10,map.length)];
+    const turnA=Math.atan2(p.y-before.y,p.x-before.x), turnB=Math.atan2(after.y-p.y,after.x-p.x);
+    const curve=clamp(mod(turnB-turnA+Math.PI,Math.PI*2)-Math.PI,-.7,.7)*7.6;
+    const n=i/map.length*Math.PI*2;
+    const y=index===0 ? 570*Math.sin(n*2)+260*Math.sin(n*4) : 245*Math.sin(n*3)+130*Math.sin(n*6);
+    return {curve,y};
+  });
+  const markers=track.gates.map(x=>Math.round(x*track.count));
+  const pads=track.pad.map((x,i)=>({index:Math.round(x*track.count), lane:[-.63,.61,.03,-.50][i]}));
+  return {...track,index,map,segments,markers,pads,length:track.count*SEGMENT};
+}
+const courses=tracks.map(loadTrack);
+
+function backdrop(c,w,h,course,shift=0,hero=false) {
+  const horizon=h*(hero?.55:.405);
+  const sunset=course.index===0;
+  c.fillStyle=gradient(c,0,0,0,horizon,...course.sky);
+  c.fillRect(0,0,w,horizon+2);
+  const sunX=w*(hero?.756:(sunset?.72:.25))+Math.sin(shift)*w*.026;
+  const sunY=horizon*.57;
+  const radius=Math.min(w*.072,h*.145);
+  const halo=c.createRadialGradient(sunX,sunY,radius*.38,sunX,sunY,radius*2.5);
+  halo.addColorStop(0,sunset?"#ffd29baf":"#9b96ff8a");
+  halo.addColorStop(1,"#f5b1ff00");
+  c.fillStyle=halo; c.fillRect(0,0,w,horizon);
+  if(!sunset) {
+    for(let i=0;i<55;i++){
+      const x=hash(i+201)*w, y=hash(i+340)*horizon*.82;
+      c.fillStyle=i%4?"#f2e6ffa0":"#ebf3ff";c.fillRect(x,y,i%4?1:2,i%4?1:2);
+    }
+  }
+  c.save();
+  c.beginPath();c.arc(sunX,sunY,radius,0,Math.PI*2);c.clip();
+  c.fillStyle=gradient(c,sunX,sunY-radius,sunX,sunY+radius,sunset?"#fff7ca":"#d5e1ff",sunset?"#ff9d78":"#a298ec");
+  c.fillRect(sunX-radius,sunY-radius,radius*2,radius*2);
+  if(sunset) for(let i=0;i<6;i++){
+    c.fillStyle="#eb9cb6";c.fillRect(sunX-radius,sunY+radius*(.20+i*.14),radius*2,1+i*.65);
+  }
+  c.restore();
+  if(sunset) {
+    for(let i=0;i<9;i++){
+      const x=w*(hash(i+7)*1.15-.07), y=horizon*(.11+hash(i+33)*.63), b=w*(.06+hash(i+11)*.13);
+      poly(c,i%2?"#f3b5c66b":"#ffdfb48c",[x-b*.5,y],[x+b*.2,y-3],[x+b*.5,y],[x+b*.28,y+2],[x-b*.33,y+2]);
+    }
+    for(let layer=0;layer<3;layer++){
+      const ridge=[[0,horizon+2]];
+      for(let i=-2;i<22;i++){
+        const x=i*w/19+Math.sin(shift+layer)*w*.025;
+        const height=horizon*(.06+hash(i+layer*30)*(.37-layer*.10));
+        const mesa=horizon-height-(layer===0?12:0);
+        ridge.push([x,mesa+height*.3],[x+w*.016,mesa],[x+w*.035,mesa],[x+w*.052,mesa+height*.45]);
+      }
+      ridge.push([w,horizon+2]); poly(c,["#9c6788","#89556f","#70495f"][layer],...ridge);
+    }
+  } else {
+    const base=horizon-3;
+    for(let layer=0;layer<2;layer++) {
+      for(let i=-2;i<25;i++) {
+        const x=w*(i/21+Math.sin(shift+layer)*.024), random=hash(i+layer*80), rectW=w*(.027+random*.027);
+        const towerH=horizon*(.13+hash(i+116+layer*70)*(.57-layer*.13));
+        c.fillStyle=layer?"#262647":"#583b74";
+        c.fillRect(x,base-towerH,rectW,towerH+3);
+        if(i%4===0){
+          c.fillRect(x+rectW*.56,base-towerH*1.21,Math.max(1,rectW*.07),towerH*.22);
+          c.fillStyle="#ff94dc";c.fillRect(x+rectW*.56,base-towerH*1.21,2,2);
+        }
+        if(layer) for(let j=0;j<4;j++){
+          c.fillStyle=j%2?"#63c3f688":"#e6a1f997";
+          c.fillRect(x+rectW*.20,base-towerH+7+j*6,rectW*.18,1.5);
+          c.fillRect(x+rectW*.65,base-towerH+7+j*6,rectW*.18,1.5);
+        }
+      }
+    }
+  }
+  c.fillStyle=gradient(c,0,horizon,0,h,course.ground[0],course.ground[1]);
+  c.fillRect(0,horizon,w,h-horizon);
+  return horizon;
+}
+
+function drawKart(c,x,y,scale,driver,direction=0) {
+  const {style,color,glow}=driver;
+  c.save();c.translate(x,y);c.scale(scale,scale);c.transform(1,0,direction*.14,1,0,0);
+  ellipse(c,0,1,54,8,"#17152b7a");
+  const narrow=style===2?10:0, wide=style===7?6:0;
+  if(style!==4){
+    for(const side of [-1,1]){
+      const tx=side*(37-narrow+wide);
+      round(c,tx-9,-28,18,27,5,"#141627");
+      round(c,tx-6,-27,12,23,4,"#27293d");
+      for(let j=0;j<3;j++)c.fillStyle="#3b3c51",c.fillRect(tx-6,-22+j*6,12,2);
+      if(style===1||style===3||style===7) ellipse(c,tx,-19,5,6,glow);
+    }
+  } else {
+    for(const side of [-1,1]){
+      ellipse(c,side*37,-6,15,4,"#6ee9ff7d");
+      round(c,side*36-10,-24,20,17,7,"#333362");
+      round(c,side*36-8,-12,16,5,2,"#88eaff");
+    }
+  }
+  const profile=[
+    [[-42,-11],[-36,-28],[-21,-33],[21,-33],[36,-28],[42,-11],[28,-3],[-28,-3]],
+    [[-42,-9],[-43,-30],[-22,-37],[22,-37],[43,-30],[42,-9],[26,-3],[-26,-3]],
+    [[-26,-8],[-28,-29],[-12,-35],[12,-35],[28,-29],[26,-8],[7,-1],[-7,-1]],
+    [[-44,-13],[-47,-28],[-24,-30],[-21,-38],[23,-38],[25,-29],[47,-28],[44,-13],[27,-6],[-27,-6]],
+    [[-53,-14],[-44,-29],[-21,-32],[21,-32],[44,-29],[53,-14],[31,-7],[-31,-7]],
+    [[-39,-6],[-35,-29],[-22,-36],[22,-36],[35,-29],[39,-6],[25,-3],[-25,-3]],
+    [[-49,-9],[-47,-25],[-27,-34],[27,-34],[47,-25],[49,-9],[24,-3],[-24,-3]],
+    [[-47,-7],[-46,-29],[-30,-38],[30,-38],[46,-29],[47,-7],[35,-3],[-35,-3]]
+  ][style];
+  poly(c,"#202337",...profile.map(([a,b])=>[a,b+3]));
+  poly(c,gradient(c,0,-39,0,0,color,glow),...profile);
+  if(style===1||style===7){
+    round(c,-27,-38,54,6,2,"#1f2337");
+    round(c,-23,-38,46,3,1,color);
+    round(c,-23,-31,46,20,3,glow);
+  }
+  if(style===3){
+    round(c,-30,-36,60,4,2,"#32233b");
+    round(c,-29,-35,58,2,1,"#fff0a5");
+  }
+  if(style===6){
+    round(c,-40,-39,80,6,2,"#242c51");
+    round(c,-39,-40,78,3,2,color);
+    round(c,-33,-39,3,13,1,"#283456");
+    round(c,30,-39,3,13,1,"#283456");
+  }
+  poly(c,"#242339",[-25,-24],[25,-24],[30,-13],[19,-7],[-19,-7],[-30,-13]);
+  if(style===2){
+    round(c,-8,-23,16,22,4,"#21283d");
+    round(c,-4,-22,8,14,2,"#43516a");
+  }else{
+    for(const side of [-1,1]){
+      round(c,side*24-7,-23,14,5,2,"#612444");
+      round(c,side*24-6,-22,12,2.5,1,style===4?"#9bffff":"#ff8b9e");
+    }
+  }
+  round(c,-15,-17,30,9,3,color);
+  round(c,-9,-15,18,5,2,"#251e34");
+  ellipse(c,0,-37,17,18,"#141829");
+  ellipse(c,0,-39,15,16,color);
+  ellipse(c,-2,-43,11,9,"#ffffff35");
+  round(c,-12,-42,24,8,3,"#2e2e50");
+  round(c,-9,-41,16,2,1,"#aee7ff");
+  poly(c,"#ffffffa1",[1,-54],[6,-53],[12,-45],[8,-45]);
+  c.restore();
+}
+
+function cactus(c,x,y,s) {
+  c.save();c.translate(x,y);c.scale(s,s);
+  ellipse(c,0,1,20,3,"#5f3a524d");
+  round(c,-4,-41,8,41,4,"#48746b");
+  round(c,-13,-31,5,16,2,"#48746b");round(c,-12,-20,11,5,2,"#48746b");
+  round(c,8,-35,5,15,2,"#528676");round(c,0,-24,12,5,2,"#528676");
+  c.restore();
+}
+function rock(c,x,y,s,course,variant=0) {
+  c.save();c.translate(x,y);c.scale(s,s);
+  const color=course.rock;
+  ellipse(c,0,2,48,6,"#562d5274");
+  const top=variant%2===0?-71:-50;
+  poly(c,color[0],[-38,0],[-33,top*.47],[-23,top],[-4,top-4],[10,top*.78],[23,top*.74],[32,top*.31],[42,0]);
+  poly(c,color[1],[-33,top*.47],[-23,top],[-7,top-2],[-14,top*.58],[-17,0],[-38,0]);
+  poly(c,color[2],[2,0],[6,top*.76],[10,top*.78],[23,top*.74],[32,top*.31],[42,0]);
+  poly(c,"#e28c7b67",[-31,top*.41],[-3,top*.53],[28,top*.46],[31,top*.39],[-9,top*.44]);
+  c.restore();
+}
+function harborProp(c,x,y,s,variant) {
+  c.save();c.translate(x,y);c.scale(s,s);
+  if(variant%2===0) {
+    round(c,-17,-65,34,65,3,"#2c2a52");
+    poly(c,"#7368b0",[-18,-65],[-5,-75],[24,-75],[17,-65]);
+    poly(c,"#47447f",[17,0],[17,-65],[24,-75],[24,-10]);
+    for(let j=0;j<4;j++) round(c,-12,-58+j*13,24,2,1,j%2?"#72edfc":"#d895f7");
+  } else {
+    round(c,-2,-90,5,90,1,"#515382");
+    round(c,-27,-90,30,4,2,"#7779b0");
+    round(c,-27,-89,15,3,2,"#9cf9ff");
+    const lamp=c.createRadialGradient(-20,-88,0,-20,-88,20);
+    lamp.addColorStop(0,"#affcff85");lamp.addColorStop(1,"#affcff00");
+    c.fillStyle=lamp;c.fillRect(-40,-108,40,40);
+  }
+  c.restore();
+}
+function badge(c,x,y,s,frame=0) {
+  c.save(); c.translate(x,y); c.scale(s,s);
+  ellipse(c,0,0,17,3,"#17172b76");
+  c.translate(0,-18-Math.sin(frame)*2);
+  poly(c,"#a37bff4d",[0,-22],[22,0],[0,22],[-22,0]);
+  poly(c,"#6e4ae6",[0,-17],[17,0],[0,17],[-17,0]);
+  poly(c,"#d7ff68",[0,-15],[15,0],[0,15],[-15,0]);
+  poly(c,"#a4e752",[0,-15],[0,15],[-15,0]);
+  c.fillStyle="#282342";c.font="900 19px system-ui";c.textAlign="center";c.textBaseline="middle";c.fillText("?",0,1);
+  c.restore();
+}
+
+function raceSprite(c,entry,x,y,scale,clock) {
+  if(entry.kind==="disc"){
+    c.save();c.translate(x,y-scale*7);c.scale(scale,scale);
+    ellipse(c,0,8,15,3,"#1512277a");
+    ellipse(c,0,-1,20,8,"#b798ff77");
+    ellipse(c,0,-2,16,6,"#6556d6");
+    ellipse(c,0,-4,12,4,"#d8d4ff");
+    ellipse(c,0,-4,7,2,"#9c6bff");
+    c.restore();
+  }else if(entry.kind==="peel"){
+    c.save();c.translate(x,y);c.scale(scale,scale);
+    ellipse(c,0,2,15,3,"#3123418a");
+    poly(c,"#f3ac37",[-18,-1],[-13,-5],[-5,-5],[1,-19],[5,-17],[6,-7],[15,-4],[21,0],[10,2],[0,-3],[-7,1]);
+    poly(c,"#fff093",[-15,-3],[-5,-5],[1,-19],[4,-17],[3,-7],[-6,-2]);
+    c.restore();
+  }else{
+    const spin=entry.spin>0?Math.sin(entry.spin*14):0;
+    const lean=entry.spin>0?spin*3:(entry.ink>0?Math.sin(clock*14)*.7:0);
+    c.save();c.translate(x,y);
+    if(entry.spin>0)c.rotate(spin*.36);
+    drawKart(c,0,0,scale,entry.driver,(entry.turn??0)+lean);
+    if(entry.shield>0){
+      c.strokeStyle="#79ecffac";c.lineWidth=Math.max(1,scale*1.6);
+      c.beginPath();c.ellipse(0,-26*scale,57*scale,39*scale,0,0,Math.PI*2);c.stroke();
+    }
+    if(entry.ink>0){
+      ellipse(c,-4*scale,-30*scale,23*scale,7*scale,"#2b1033b8");
+      ellipse(c,7*scale,-43*scale,11*scale,12*scale,"#2b1033c4");
+    }
+    if(entry.spin>0){
+      for(let i=0;i<4;i++){
+        const a=clock*15+i*Math.PI/2, sx=Math.cos(a)*scale*48, sy=(-22+13*Math.sin(a))*scale, r=3.5*scale;
+        poly(c,"#ffe897",[sx,sy-r],[sx+r,sy],[sx,sy+r],[sx-r,sy]);
+      }
+    }
+    c.restore();
+  }
+}
+function paintInk(c,w,h,timer) {
+  if(timer<=0)return;
+  c.save();
+  c.globalAlpha=Math.min(.89,timer*.9);
+  const patches=[[.21,.24,.095],[.73,.39,.083],[.35,.58,.074],[.87,.18,.05]];
+  for(const [x,y,size] of patches){
+    const px=x*w,py=y*h,r=size*w;
+    const points=Array.from({length:35},(_,i)=>{
+      const a=i*Math.PI*2/35, r2=r*(.66+hash(i+Math.round(x*100))*.46+(i%6===0?.27:0));
+      return [px+Math.cos(a)*r2,py+Math.sin(a)*r2*.68];
+    });
+    poly(c,"#211331",...points);
+    ellipse(c,px-r*.19,py-r*.15,r*.29,r*.10,"#74517b6b");
+    ellipse(c,px+r*1.04,py-r*.59,r*.13,r*.10,"#211331");
+    ellipse(c,px-r*1.18,py+r*.56,r*.09,r*.065,"#211331");
+  }
+  c.restore();
+}
+
+function ribbon(c,p,q,x1,x2,fill) {
+  poly(c,fill,[q.x+q.w*x1,q.y],[q.x+q.w*x2,q.y],[p.x+p.w*x2,p.y],[p.x+p.w*x1,p.y]);
+}
+const backgrounds=new Map();
+function raceBackground(c,w,h,course) {
+  const key=course.index+":"+w+":"+h;
+  if(!backgrounds.has(key)){
+    const canvas=document.createElement("canvas");
+    canvas.width=w;canvas.height=h;
+    backdrop(canvas.getContext("2d"),w,h,course);
+    backgrounds.set(key,canvas);
+  }
+  c.drawImage(backgrounds.get(key),0,0);
+  return h*.405;
+}
+function paintRace(c,w,h,course,state) {
+  const camera=mod(state.progress-825,course.length);
+  const base=Math.floor(camera/SEGMENT), fraction=camera/SEGMENT-base;
+  const segment=course.segments[base];
+  const cameraY=mix(segment.y,course.segments[(base+1)%course.count].y,fraction)+1020;
+  const horizon=raceBackground(c,w,h,course);
+  const focal=w*.49;
+  const project=(z,offset,y)=> {
+    const scale=.87/Math.max(z,1);
+    return {x:w*.50+scale*(offset-state.lane*ROAD)*focal,y:horizon+scale*(cameraY-y)*h*.53,w:scale*ROAD*focal};
+  };
+  const points=[];
+  let offset=0, delta=-segment.curve*fraction;
+  for(let i=0;i<=116;i++){
+    const index=(base+i)%course.count;
+    points.push(project((i-fraction)*SEGMENT,offset,course.segments[index].y));
+    offset+=delta;
+    delta+=course.segments[index].curve;
+  }
+  const sprites=new Map();
+  for(const sprite of [...state.rivals,...state.objects]){
+    const forward=mod(sprite.progress-camera,course.length)/SEGMENT+fraction;
+    const i=Math.floor(forward);
+    if(i>=2&&i<115){
+      const list=sprites.get(i)??[];
+      list.push({sprite,t:forward-i});
+      sprites.set(i,list);
+    }
+  }
+  const visualPlayerX=w*.50;
+  for(let i=115;i>=2;i--){
+    const p=points[i], q=points[i+1], index=(base+i)%course.count;
+    if(p.y<q.y||p.y>h*2.8) continue;
+    const band=Math.floor(index/5)%2;
+    c.fillStyle=course.ground[band]; c.fillRect(0,q.y,w,Math.max(0,p.y-q.y+.8));
+    ribbon(c,p,q,-1.16,1.16,course.edge[band]);
+    ribbon(c,p,q,-1.018,1.018,"#25253b");
+    ribbon(c,p,q,-1,1,course.asphalt[band]);
+    if(index%11<5) {
+      for(const lane of [-.34,.34])ribbon(c,p,q,lane-.010,lane+.010,"#ffffff43");
+    }
+    if(index===0||index===1)for(let col=0;col<14;col++){
+      ribbon(c,p,q,-1+col/7,-1+(col+1)/7,(col+index)%2?"#292940":"#f5eeff");
+    }
+    const pad=course.pads.find(k=>mod(index-k.index,course.count)<4);
+    if(pad) {
+      ribbon(c,p,q,pad.lane-.19,pad.lane+.19,course.index?"#61dbed":"#fda562");
+      const middle={x:mix(p.x,q.x,.56),y:mix(p.y,q.y,.56),w:mix(p.w,q.w,.56)};
+      poly(c,"#fff1bb",[p.x+(pad.lane-.15)*p.w,p.y],[middle.x+pad.lane*middle.w,middle.y],[p.x+(pad.lane+.15)*p.w,p.y],[q.x+pad.lane*q.w,q.y]);
+    }
+    if(index%12===5){
+      const side=index%24===5?1:-1, propX=p.x+side*(1.27+hash(index)*.65)*p.w;
+      const scale=p.w/158;
+      if(course.index===1)harborProp(c,propX,p.y,scale,Math.floor(index/12));
+      else if(index%3===2&&hash(index)<.55)rock(c,propX,p.y,scale,course,index);
+      else cactus(c,propX,p.y,scale);
+    }
+    if(course.markers.includes(index)) {
+      for(const lane of [-.74,-.37,0,.37,.74])badge(c,p.x+lane*p.w,p.y,p.w/190,state.clock*4+lane);
+    }
+    for(const entry of (sprites.get(i)??[]).sort((a,b)=>b.t-a.t)) {
+      const rw=mix(p.w,q.w,entry.t), ry=mix(p.y,q.y,entry.t);
+      const rx=mix(p.x,q.x,entry.t)+entry.sprite.lane*rw;
+      raceSprite(c,entry.sprite,rx,ry,rw/530,state.clock);
+    }
+  }
+  const kartY=h*.876;
+  if(state.boost>0){
+    for(let i=0;i<16;i++){
+      const phase=mod(state.clock*(1.4+i%3*.2)+hash(i),1), spread=(hash(i+24)-.5)*210;
+      const x=visualPlayerX+spread*(.34+phase), y=kartY+phase*100;
+      poly(c,i%2?"#dfff608c":"#79f1ff9c",[x-1,y],[x+1,y],[x+spread*.015,y+17+phase*45]);
+    }
+  }
+  const playerScale=Math.min(w/540,h/288);
+  raceSprite(c,state,visualPlayerX,kartY,playerScale,state.clock);
+  paintInk(c,w,h,state.ink);
+}
+function paintPoster(canvas,course,hero=false) {
+  const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+  const horizon=backdrop(c,w,h,course,0,hero);
+  const path=(fill,spread,shift=0)=>{
+    const start=w*(hero?.84:.56)+shift, end=w*(hero?.72:.61)+shift;
+    c.fillStyle=fill;c.beginPath();
+    c.moveTo(start-spread*.07,horizon-2);
+    c.bezierCurveTo(start-spread*.22,horizon+h*.21,end-spread*.16,h*.75,end-spread,h);
+    c.lineTo(end+spread,h);
+    c.bezierCurveTo(end+spread*.44,h*.78,start+spread*.31,horizon+h*.12,start+spread*.07,horizon-2);
+    c.closePath();c.fill();
+  };
+  path(course.edge[1],w*.55);
+  path(course.edge[0],w*.512);
+  path("#26263f",w*.475);
+  path(course.asphalt[1],w*.447);
+  for(let i=1;i<=6;i++){
+    const t=i/6, y=horizon+(h-horizon)*t*t, x=w*(hero?.84-.10*t*t:.56+.05*t*t);
+    poly(c,"#f8dec77a",[x-w*.005*t,y],[x+w*.005*t,y],[x+w*.002*t,y-h*.051*t],[x-w*.002*t,y-h*.051*t]);
+  }
+  const s=h/170;
+  if(course.index===0) {
+    rock(c,w*.966,h*.75,1.36*s,course,0);rock(c,w*.53,h*.66,.9*s,course,1);
+    rock(c,w*.91,h*.60,.43*s,course,1);rock(c,w*.15,h*.73,.98*s,course,0);
+    cactus(c,w*.45,h*.77,.91*s);cactus(c,w*.958,h*.93,1.05*s);
+    cactus(c,w*.88,h*.62,.42*s);
+  }else{
+    harborProp(c,w*.12,h*.84,1.13*s,1);harborProp(c,w*.90,h*.77,.8*s,0);
+    harborProp(c,w*.81,h*.57,.40*s,1);harborProp(c,w*.24,h*.64,.55*s,0);
+  }
+  if(hero) {
+    c.save(); c.strokeStyle="#ffe0a46b";c.lineWidth=3;
+    for(let i=0;i<15;i++) {
+      const x=w*(.46+hash(i+43)*.49), y=h*(.73+hash(i+10)*.28);
+      c.beginPath();c.moveTo(x,y);c.lineTo(x-14-hash(i+3)*45,y+14);c.stroke();
+    }
+    c.restore();
+    for(let i=0;i<13;i++) {
+      const y=h*(.83+hash(i+115)*.17), x=w*(.64+hash(i+8)*.25);
+      ellipse(c,x,y,(5+hash(i)*16),2.5+hash(i+7)*5,"#f7b99638");
+    }
+    drawKart(c,w*.81,h*.78,s*.75,drivers[6],.4);
+    drawKart(c,w*.72,h*.91,s*1.56,drivers[0],-.62);
+    badge(c,w*.9,h*.71,s*.88,.3);
+    badge(c,w*.96,h*.53,s*.55,1.2);
+  }else{
+    drawKart(c,w*.56,h*.95,s*.60,drivers[course.index?2:0]);
+  }
+}
+function paintDriver(canvas,driver) {
+  const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+  const light=c.createRadialGradient(w*.5,h*.8,0,w*.5,h*.8,w*.40);
+  light.addColorStop(0,driver.glow+"9d");light.addColorStop(1,driver.glow+"00");
+  c.fillStyle=light;c.fillRect(0,0,w,h);
+  drawKart(c,w*.5,h*.924,Math.min(w/128,h/65),driver,-.65);
+}
+</script>
+<script>
+const items = {
+  disc:{name:"Ricochet Disc",glyph:"◉",detail:"Fire a disc that homes in on the next kart ahead. A hit spins that kart out."},
+  peel:{name:"Slip Peel",glyph:"✺",detail:"Drop a peel in your lane. The next rival to drive over it spins out."},
+  ink:{name:"Ink Burst",glyph:"✹",detail:"Splash up to two nearby rivals. Ink obscures your view when it hits you and slows computer racers."},
+  turbo:{name:"Turbo Charge",glyph:"↯",detail:"Accelerate and break your usual top speed for 3 seconds."},
+  shield:{name:"Road Shield",glyph:"◈",detail:"Block item hits and keep speed through bumps and rough shoulders for 6 seconds."},
+  grip:{name:"Grip Kit",glyph:"✦",detail:"Gain tighter steering and resist drift for 6 seconds."}
+};
+const playerRewards = [items.disc,items.peel,items.ink,items.turbo,items.shield,items.grip];
+const rivalRewards = [items.peel,items.disc,items.ink,items.turbo,items.disc,items.shield];
+
+function trackGap(from,to) {
+  const length=race.course.length;
+  return mod(to-from+length/2,length)-length/2;
+}
+function rivalsAhead(source,range) {
+  return race.field.filter(kart=>kart!==source&&trackGap(source.progress,kart.progress)>140&&trackGap(source.progress,kart.progress)<=range)
+    .sort((a,b)=>trackGap(source.progress,a.progress)-trackGap(source.progress,b.progress));
+}
+function spinOut(kart,source,label) {
+  if(source&&kart.shield>0){
+    if(kart===race)showToast("Shield blocked "+label);
+    if(source===race)showToast(kart.driver.name+" blocked your "+label);
+    return;
+  }
+  kart.spin=1.35;
+  kart.boost=0;
+  kart.speed*=.43;
+  if(kart===race){
+    showToast(source?source.driver.name+" spun you out · "+label:"Spinout · two missed answers");
+    beep("hit");
+  }else if(source===race){
+    showToast(label+" spun out "+kart.driver.name);
+    beep("hit");
+  }
+}
+function useRaceItem(kart,item) {
+  const fromPlayer=kart===race;
+  if(fromPlayer){showToast(item.name+" used");beep("item");}
+  if(item===items.turbo){
+    kart.boost=Math.max(kart.boost,3);
+    kart.speed=Math.max(kart.speed,3950);
+  }else if(item===items.shield){
+    kart.shield=6;
+  }else if(item===items.grip){
+    kart.grip=6;
+  }else if(item===items.disc){
+    race.objects.push({kind:"disc",owner:kart,life:3.4,lane:kart.lane,progress:kart.progress+210,
+      target:rivalsAhead(kart,16000)[0],speed:Math.max(7600,kart.speed+3800)});
+  }else if(item===items.peel){
+    race.objects.push({kind:"peel",owner:kart,life:21,lane:clamp(kart.lane,-.96,.96),progress:kart.progress-360});
+  }else if(item===items.ink){
+    const near=race.field.filter(other=>other!==kart&&Math.abs(trackGap(kart.progress,other.progress))<=17500)
+      .sort((a,b)=>Math.abs(trackGap(kart.progress,a.progress))-Math.abs(trackGap(kart.progress,b.progress)))
+      .slice(0,2);
+    let hit=0;
+    for(const target of near){
+      if(target.shield>0){
+        if(target===race)showToast("Shield blocked Ink Burst");
+        continue;
+      }
+      hit++;
+      target.ink=3.8;
+      if(target===race){showToast(kart.driver.name+" hit you with Ink Burst");beep("hit");}
+    }
+    if(fromPlayer)showToast(hit?"Ink hit "+hit+(hit===1?" rival":" rivals"):near.length?"Rivals blocked the ink":"No rivals in ink range");
+  }
+}
+function advanceItems(dt) {
+  for(const object of race.objects){
+    const old=object.progress;
+    object.life-=dt;
+    if(object.kind==="disc"){
+      if(object.target&&trackGap(object.progress,object.target.progress)>-650){
+        object.lane=mix(object.lane,clamp(object.target.lane,-1.25,1.25),Math.min(1,dt*4.8));
+      }
+      object.progress+=object.speed*dt;
+    }
+    // Compare positions at both ends of a physics step, including across the lap seam.
+    let victim=null,closest=Infinity;
+    for(const kart of race.field){
+      if(kart===object.owner||Math.abs(kart.lane-object.lane)>(object.kind==="disc"?.25:.20))continue;
+      const before=trackGap(old,kart.previousProgress), after=trackGap(object.progress,kart.progress);
+      const crossed=before*after<=0&&Math.abs(before-after)<2000;
+      const gap=crossed?0:Math.min(Math.abs(before),Math.abs(after));
+      if(gap<145&&gap<closest){victim=kart;closest=gap;}
+    }
+    if(victim){
+      spinOut(victim,object.owner,object.kind==="disc"?items.disc.name:items.peel.name);
+      object.life=0;
+    }
+  }
+  race.objects=race.objects.filter(object=>object.life>0);
+}
+function awardRivalItem() {
+  const candidates=[...race.rivals].sort((a,b)=>a.rewards-b.rewards||
+    Math.abs(trackGap(race.progress,a.progress))-Math.abs(trackGap(race.progress,b.progress)));
+  const opponent=candidates[0], item=rivalRewards[(race.right-1)%rivalRewards.length];
+  opponent.rewards++;
+  opponent.inventory.push({item,readyAt:race.clock+1.15+Math.random()*1.1,expiresAt:race.clock+8});
+  return {opponent,item};
+}
+function useRivalItem(opponent) {
+  const next=opponent.inventory[0];
+  if(!next||race.clock<next.readyAt||opponent.spin>0)return;
+  const {item}=next;
+  if(race.clock<next.expiresAt){
+    if(item===items.disc&&!rivalsAhead(opponent,14000).length)return;
+    if(item===items.peel&&!race.field.some(k=>k!==opponent&&trackGap(opponent.progress,k.progress)<-190&&trackGap(opponent.progress,k.progress)>-11500))return;
+    if(item===items.ink&&!race.field.some(k=>k!==opponent&&Math.abs(trackGap(opponent.progress,k.progress))<17500))return;
+  }
+  opponent.inventory.shift();
+  useRaceItem(opponent,item);
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const controlCodes = {ArrowUp:"gas",KeyW:"gas",ArrowDown:"brake",KeyS:"brake",ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right"};
+const keyboard = new Set();
+const pointers = new Map();
+const bags = new Map();
+let selectedTrack=0,selectedDriver=0,screen="setup",race=null,study=null,soundOn=false,audio=null;
+
+function shuffled(input) {
+  const deck=[...input];
+  for(let i=deck.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  return deck;
+}
+function raceDeck(course) {
+  // Deal across all course topics before doubling up on any topic.
+  const chosen=[];
+  const rounds=Math.ceil(course.laps*course.markers.length/course.topics.length);
+  for(let round=0;round<rounds;round++){
+    for(const section of shuffled(course.topics)){
+      const key=course.index+":"+section;
+      const inRace=new Set(chosen.map(q=>q.id));
+      let bag=bags.get(key)??[];
+      if(!bag.some(q=>!inRace.has(q.id))){
+        bag=shuffled(bank.filter(q=>q.section===section&&!inRace.has(q.id)));
+      }
+      if(bag.length===0)continue;
+      chosen.push(bag.shift());
+      bags.set(key,bag);
+      if(chosen.length===course.laps*course.markers.length)return chosen;
+    }
+  }
+  return chosen;
+}
+function beep(kind) {
+  if(!soundOn||!audio)return;
+  const notes={count:[350],go:[350,530,760],right:[520,710,930],wrong:[265,205],item:[450,670,980],finish:[450,600,790,920],pad:[510,770],hit:[250,158,105]}[kind];
+  for(const [i,note] of notes.entries()){
+    const start=audio.currentTime+i*.055;
+    const osc=audio.createOscillator(), gain=audio.createGain();
+    osc.type="triangle";osc.frequency.value=note;gain.gain.setValueAtTime(.08,start);
+    gain.gain.exponentialRampToValueAtTime(.001,start+.14);
+    osc.connect(gain).connect(audio.destination);osc.start(start);osc.stop(start+.15);
+  }
+}
+$("sound").addEventListener("click",()=>{
+  soundOn=!soundOn;
+  if(soundOn){
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio){soundOn=false;return;}
+    audio??=new Audio();
+    audio.resume().catch(()=>{});
+    beep("count");
+  }
+  $("sound").setAttribute("aria-pressed",soundOn);
+  $("sound").querySelector("span").textContent=soundOn?"Sound on":"Sound off";
+});
+function element(tag,cls,value) {
+  const result=document.createElement(tag);
+  if(cls)result.className=cls;
+  if(value!==undefined)result.textContent=value;
+  return result;
+}
+function markSelected() {
+  [...$("trackList").children].forEach((node,i)=>node.setAttribute("aria-pressed",i===selectedTrack));
+  [...$("driverList").children].forEach((node,i)=>node.setAttribute("aria-pressed",i===selectedDriver));
+}
+function initializeSetup() {
+  paintPoster($("heroArt"),courses[0],true);
+  for(const [i,course] of courses.entries()){
+    const button=element("button","track-card");
+    const art=element("canvas");art.width=320;art.height=160;art.setAttribute("aria-hidden","true");
+    const copy=element("span","card-text");
+    copy.append(element("strong","",course.name),element("small","",course.blurb));
+    const selected=element("span","selected-mark","✓");selected.setAttribute("aria-hidden","true");
+    button.append(art,copy,selected);
+    button.addEventListener("click",()=>{selectedTrack=i;markSelected();});
+    $("trackList").append(button);paintPoster(art,course);
+  }
+  for(const [i,driver] of drivers.entries()){
+    const button=element("button","driver-card");
+    const art=element("canvas");art.width=168;art.height=62;art.setAttribute("aria-hidden","true");
+    const selected=element("span","selected-mark","✓");selected.setAttribute("aria-hidden","true");
+    button.append(art,element("strong","",driver.name),element("small","",driver.vehicle),selected);
+    button.addEventListener("click",()=>{selectedDriver=i;markSelected();});
+    $("driverList").append(button);paintDriver(art,driver);
+  }
+  sections.forEach((topic,i)=>{
+    const option=element("option","",topic);option.value=i;$("topic").append(option);
+  });
+  markSelected();
+}
+function activeDialogs() {
+  return ["questionDialog","pauseDialog","resultsDialog"].map($).filter(dialog=>dialog.open);
+}
+function setScreen(next) {
+  for(const dialog of activeDialogs())dialog.close();
+  keyboard.clear();pointers.clear();
+  if(next!=="race")race=null;
+  screen=next;
+  $("setup").hidden=next!=="setup";$("raceView").hidden=next!=="race";$("garage").hidden=next!=="garage";
+  for(const [id,active] of [["raceTab",next!=="garage"],["garageTab",next==="garage"]]){
+    $(id).classList.toggle("current",active);
+    if(active)$(id).setAttribute("aria-current","page");
+    else $(id).removeAttribute("aria-current");
+  }
+  window.scrollTo(0,0);
+}
+$("home").addEventListener("click",()=>setScreen("setup"));
+$("raceTab").addEventListener("click",()=>setScreen("setup"));
+$("garageTab").addEventListener("click",()=>{
+  setScreen("garage");
+  if(!study)startStudy();
+});
+function renderQuestion(host,q,caption,answerCallback,maxAttempts=1) {
+  const panel=element("div","question-inner");
+  const head=element("div","question-head");
+  const heading=element("strong","",caption);
+  head.append(heading,element("span","",sections[q.section]));
+  const prompt=element("h2","prompt",q.prompt);
+  prompt.tabIndex=-1;
+  const retryNote=element("p","retry-note","First answer missed. You have one more try.");
+  retryNote.hidden=true;
+  retryNote.setAttribute("role","status");
+  const answers=element("div","answers");
+  panel.append(head,prompt);
+  if(q.code)panel.append(element("pre","",q.code));
+  panel.append(answers,retryNote);
+  host.replaceChildren(panel);
+  let attempts=0;
+  if(maxAttempts>1)heading.textContent=caption+" · Attempt 1 of "+maxAttempts;
+  const options=shuffled([q.correct,...q.distractors]);
+  const buttons=options.map((option,i)=>{
+    const button=element("button","answer");
+    button.append(element("span","",String.fromCharCode(65+i)),element("span","",option));
+    button.addEventListener("click",()=>{
+      const right=option===q.correct;
+      attempts++;
+      if(!right&&attempts<maxAttempts){
+        button.disabled=true;
+        button.classList.add("wrong","retry-miss");
+        heading.textContent=caption+" · Attempt "+(attempts+1)+" of "+maxAttempts;
+        retryNote.hidden=false;
+        beep("wrong");
+        buttons.find(choice=>!choice.disabled).focus();
+        return;
+      }
+      retryNote.hidden=true;
+      buttons.forEach((choice,index)=>{
+        choice.disabled=true;
+        if(options[index]===q.correct)choice.classList.add("correct");
+        else if(index===i)choice.classList.add("wrong");
+      });
+      const feedback=element("div","feedback");
+      feedback.setAttribute("role","status");
+      const title=element("strong");
+      feedback.append(title,element("div","",q.explanation));
+      const actions=element("div","dialog-actions");
+      panel.append(feedback,actions);
+      answerCallback(right,title,actions,attempts);
+    });
+    answers.append(button);
+    return button;
+  });
+  return prompt;
+}
+function addAction(parent,text,handler,kind="primary") {
+  const button=element("button",kind,text);
+  button.addEventListener("click",handler);
+  parent.append(button);
+  return button;
+}
+function startStudy() {
+  const selected=$("topic").value;
+  study={questions:bank.filter(q=>selected==="all"||q.section===Number(selected)),index:0,correct:0,misses:[]};
+  showStudy();
+}
+function showStudy() {
+  const host=$("studyQuestion");
+  const {questions,index,correct}=study;
+  $("studyScore").textContent=correct+" correct · "+index+" answered";
+  if(index===questions.length){
+    const panel=element("div","dialog-pad");
+    panel.append(element("p","eyebrow","GARAGE COMPLETE"),element("h2","","You answered "+correct+" of "+questions.length+" correctly." ));
+    showMisses(panel,study.misses);
+    const actions=element("div","dialog-actions");
+    addAction(actions,"Practice again",startStudy);
+    if(study.misses.length)addAction(actions,"Retry missed questions",()=>{
+      study={questions:[...study.misses],index:0,correct:0,misses:[]};showStudy().focus();
+    },"secondary");
+    panel.append(actions);host.replaceChildren(panel);
+    actions.firstElementChild.focus();
+    return actions.firstElementChild;
+  }
+  return renderQuestion(host,questions[index],"Question "+(index+1)+" / "+questions.length,(right,title,actions)=>{
+    if(right){study.correct++;beep("right");}
+    else{study.misses.push(questions[index]);beep("wrong");}
+    $("studyScore").textContent=study.correct+" correct · "+(index+1)+" answered";
+    title.textContent=right?"Correct":"Review the explanation";
+    addAction(actions,index+1===questions.length?"See results":"Next question",()=>{study.index++;showStudy().focus();}).focus();
+  });
+}
+$("topic").addEventListener("change",startStudy);
+function showMisses(host,misses) {
+  if(!misses.length){host.append(element("p","","Every question you answered was correct."));return;}
+  host.append(element("strong","","Concepts to revisit"));
+  const list=element("ul");
+  for(const q of misses)list.append(element("li","",q.concept+" — "+q.explanation));
+  host.append(list);
+}
+function prepareRace() {
+  setScreen("race");
+  const course=courses[selectedTrack], driver=drivers[selectedDriver];
+  const rivals=shuffled(drivers.filter(pick=>pick!==driver)).map((rival,i)=>({
+    driver:rival,progress:1720-Math.floor(i/2)*390,lane:i%2?-.54:.55,
+    target:i%2?-.52:.52,pace:.98+i*.016,phase:Math.random()*9,lapTime:0,speed:0,
+    spin:0,ink:0,boost:0,shield:0,grip:0,rewards:0,inventory:[]
+  }));
+  const gates=Array.from({length:course.laps},(_,lap)=>course.markers.map(i=>i*SEGMENT+lap*course.length)).flat();
+  race={course,driver,rivals,gates,questions:raceDeck(course),gate:0,clock:0,progress:0,lane:0,steer:0,turn:0,
+    speed:0,boost:0,shield:0,grip:0,ink:0,spin:0,objects:[],grace:0,queue:[],right:0,misses:[],answerCount:0,
+    countdown:3,lastCount:4,padLock:false,bumpLock:0,toastUntil:0,finished:false,fieldKey:"",lapTime:0};
+  race.field=[race,...rivals];
+  $("raceTitle").textContent=course.name+" · "+driver.vehicle;
+  $("countdown").textContent="3";
+  $("toast").textContent="";
+  itemHud();
+  raceHud();
+  renderRace();
+  $("pause").focus({preventScroll:true});
+}
+$("launch").addEventListener("click",prepareRace);
+function showToast(message,seconds=2.2) {
+  $("toast").textContent=message;race.toastUntil=race.clock+seconds;
+}
+function itemHud() {
+  const item=race.queue[0];
+  $("itemButton").disabled=!item;
+  $("itemGlyph").textContent=item?.glyph??"◇";
+  $("itemName").textContent=item?item.name+(race.queue.length>1?" · "+race.queue.length+" queued":""):"Empty";
+  $("itemDetails").textContent=item?.detail??"Answer at an item gate to equip yourself and one rival.";
+}
+function useItem() {
+  if(!race||race.countdown>0||race.finished||race.spin>0||activeDialogs().length||race.queue.length===0)return;
+  useRaceItem(race,race.queue.shift());
+  itemHud();
+}
+$("itemButton").addEventListener("click",useItem);
+function askRaceQuestion() {
+  const index=race.gate++;
+  const q=race.questions[index];
+  keyboard.clear();pointers.clear();
+  const prompt=renderQuestion($("raceQuestion"),q,"Item gate "+(index+1)+" / "+race.questions.length,(right,title,actions,attempts)=>{
+    race.answerCount++;
+    if(right){
+      race.right++;
+      const item=playerRewards[(race.right-1)%playerRewards.length];
+      race.queue.push(item);itemHud();beep("right");
+      const award=awardRivalItem();
+      title.textContent=(attempts===2?"Correct on your second try":"Correct")+" · "+item.name+" earned";
+      const rival=element("div","reward-rival",award.opponent.driver.name+" picked up "+award.item.name+".");
+      title.parentNode.append(rival);
+    }else{
+      race.misses.push(q);beep("wrong");
+      title.textContent="Two misses · spinout when you resume";
+    }
+    raceHud();
+    addAction(actions,"Back to race",()=>{
+      $("questionDialog").close();
+      race.grace=right?.9:1.75;
+      if(right)showToast("Item ready · press Space");
+      else spinOut(race,null,"");
+      $("pause").focus({preventScroll:true});
+    }).focus();
+  },2);
+  $("questionDialog").showModal();
+  prompt.focus();
+}
+function pauseRace() {
+  if(race&&!race.finished&&!activeDialogs().length) {
+    keyboard.clear();pointers.clear();
+    $("pauseDialog").showModal();
+    $("resume").focus();
+  }
+}
+$("pause").addEventListener("click",pauseRace);
+$("resume").addEventListener("click",()=>$("pauseDialog").close());
+$("restart").addEventListener("click",prepareRace);
+$("quit").addEventListener("click",()=>setScreen("setup"));
+$("again").addEventListener("click",prepareRace);
+$("nextTrack").addEventListener("click",()=>{selectedTrack=(selectedTrack+1)%courses.length;markSelected();prepareRace();});
+$("resultHome").addEventListener("click",()=>setScreen("setup"));
+$("questionDialog").addEventListener("cancel",event=>event.preventDefault());
+$("resultsDialog").addEventListener("cancel",event=>{event.preventDefault();setScreen("setup");});
+const isMoving=action=>[...keyboard].some(code=>controlCodes[code]===action)||[...pointers.values()].includes(action);
+window.addEventListener("keydown",event=>{
+  const code=event.code;
+  if($("questionDialog").open&&/^Digit[1-4]$/.test(code)){
+    event.preventDefault();$("raceQuestion").querySelectorAll(".answer")[Number(code.at(-1))-1]?.click();return;
+  }
+  if(screen!=="race"||activeDialogs().length)return;
+  if(controlCodes[code]){
+    event.preventDefault();keyboard.add(code);
+  }else if(code==="Space"&&event.target!==$("itemButton")){
+    event.preventDefault();if(!event.repeat)useItem();
+  }else if(code==="Escape"){
+    event.preventDefault();pauseRace();
+  }
+});
+window.addEventListener("keyup",event=>keyboard.delete(event.code));
+window.addEventListener("blur",()=>{keyboard.clear();pointers.clear();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseRace();});
+for(const button of document.querySelectorAll("[data-drive]")){
+  button.addEventListener("pointerdown",event=>{
+    button.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId,button.dataset.drive);
+  });
+  for(const type of ["pointerup","pointercancel","lostpointercapture"]){
+    button.addEventListener(type,event=>pointers.delete(event.pointerId));
+  }
+}
+function tickRace(dt) {
+  if(race.countdown>0){
+    race.countdown-=dt;
+    const numeral=Math.ceil(race.countdown);
+    if(numeral!==race.lastCount&&numeral>0){race.lastCount=numeral;beep("count");}
+    $("countdown").textContent=race.countdown>0?numeral:"GO!";
+    if(race.countdown<=0)beep("go");
+    return;
+  }
+  const {course,driver}=race;
+  race.clock+=dt;
+  if(race.clock>.58&&$("countdown").textContent)$("countdown").textContent="";
+  if(race.clock>race.toastUntil&&$("toast").textContent)$("toast").textContent="";
+  for(const kart of race.field){
+    kart.previousProgress=kart.progress;
+    for(const timer of ["boost","shield","grip","spin","ink"])kart[timer]=Math.max(0,kart[timer]-dt);
+  }
+  for(const timer of ["bumpLock","grace"])race[timer]=Math.max(0,race[timer]-dt);
+  const gas=isMoving("gas")||$("assist").checked||race.grace>0;
+  const brake=isMoving("brake"), boost=race.boost>0, shield=race.shield>0, grip=race.grip>0;
+  const turn=race.spin>0?0:Number(isMoving("right"))-Number(isMoving("left"));
+  const curve=course.segments[Math.floor(mod(race.progress,course.length)/SEGMENT)].curve;
+  race.steer=mix(race.steer,turn,Math.min(1,dt*12));
+  race.turn=race.steer;
+  const ratio=race.speed/3800;
+  const drift=curve*ratio*ratio*(grip?.008:.022);
+  race.lane=clamp(race.lane+(race.steer*(grip?2.10:1.54)*driver.steer*(.32+.65*Math.min(ratio,1.2))-drift)*dt,-1.31,1.31);
+  const offRoad=Math.abs(race.lane)>1.02&&!shield;
+  const top=(boost?5380:3990)*driver.speed*(offRoad?.54:1)*(race.ink>0?.91:1);
+  const accel=brake?-4250:boost?2800:gas?2420*driver.accel:-1230;
+  if(race.spin>0)race.speed=mix(race.speed,top*.29,Math.min(1,dt*3.2));
+  else race.speed=clamp(race.speed+accel*dt,0,Math.max(top,race.speed-dt*(offRoad?4900:2400)));
+  const old=race.progress;
+  race.progress+=race.speed*dt;
+  const position=mod(race.progress,course.length)/SEGMENT;
+  const onPad=course.pads.some(pad=>mod(position-pad.index,course.count)<4&&Math.abs(race.lane-pad.lane)<.21);
+  if(onPad&&!race.padLock&&race.spin===0){race.boost=Math.max(race.boost,1.25);race.speed=Math.max(race.speed,4250);beep("pad");showToast("Track boost");}
+  race.padLock=onPad;
+  const finish=course.length*course.laps;
+  for(const opponent of race.rivals){
+    const behind=race.progress-opponent.progress;
+    const rubberBand=clamp(1+behind/10500,.86,1.25);
+    const launchRamp=Math.min(1,.36+race.clock*.48);
+    const pace=(course.index===0?3970:4010)*opponent.pace*rubberBand*launchRamp;
+    const speed=pace*(1+Math.sin(race.clock*.47+opponent.phase)*.07);
+    const targetSpeed=(opponent.boost>0?speed*1.30:speed)*(opponent.spin>0?.33:opponent.ink>0?.66:1);
+    opponent.speed=mix(opponent.speed,targetSpeed,Math.min(1,dt*(opponent.spin>0?7:3.3)));
+    const increase=opponent.speed*dt;
+    opponent.progress+=increase;
+    if(!opponent.lapTime&&opponent.progress>=finish){
+      opponent.lapTime=race.clock-dt+(finish-opponent.previousProgress)/increase*dt;
+    }
+    const line=opponent.target*.68+Math.sin(race.clock*.62+opponent.phase)*.32+Math.sin(race.clock*.23+opponent.phase)*.21;
+    const wobble=opponent.ink>0?Math.sin(race.clock*8+opponent.phase)*.24:0;
+    opponent.lane=clamp(mix(opponent.lane,line+wobble,Math.min(1,dt*3.4)),-.95,.95);
+    if(race.bumpLock===0&&race.spin===0&&!shield&&Math.abs(trackGap(race.progress,opponent.progress))<170&&Math.abs(opponent.lane-race.lane)<.18&&race.speed>1800){
+      race.speed*=.87;race.bumpLock=.58;
+      race.lane=clamp(race.lane+(race.lane<opponent.lane?-.16:.16),-1.31,1.31);
+    }
+  }
+  for(const opponent of race.rivals)useRivalItem(opponent);
+  advanceItems(dt);
+  if(race.progress>=race.gates[race.gate]){
+    race.progress=race.gates[race.gate]+.1;
+    askRaceQuestion();
+  }
+  if(race.progress>=finish){
+    race.clock-=dt*(race.progress-finish)/(race.progress-old);
+    race.progress=finish;
+    race.lapTime=race.clock;
+    finishRace();
+  }
+}
+function raceOrder() {
+  return [...race.field].sort((a,b)=>{
+    if(a.lapTime&&b.lapTime)return a.lapTime-b.lapTime;
+    if(a.lapTime||b.lapTime)return a.lapTime?-1:1;
+    return b.progress-a.progress;
+  });
+}
+function raceHud() {
+  const field=raceOrder();
+  $("place").textContent=(field.indexOf(race)+1)+" / 8";
+  $("lap").textContent=Math.min(race.course.laps,1+Math.floor(race.progress/race.course.length))+" / "+race.course.laps;
+  $("speed").textContent=Math.round(race.speed*.045);
+  $("raceScore").textContent=race.right+" / "+race.answerCount;
+  const badges=field.map(kart=>{
+    if(kart.spin>0)return {glyph:"⟲",label:"Spinning out"};
+    if(kart.ink>0)return {glyph:items.ink.glyph,label:"Inked"};
+    if(kart.shield>0)return {glyph:items.shield.glyph,label:"Shield active"};
+    if(kart.boost>0)return {glyph:items.turbo.glyph,label:"Turbo active"};
+    const item=kart===race?race.queue[0]:kart.inventory[0]?.item;
+    return {glyph:item?.glyph??(kart.lapTime?"⚑":""),label:item?.name??(kart.lapTime?"Finished":"")};
+  });
+  const key=field.map((kart,i)=>kart.driver.name+badges[i].label).join("|");
+  if(key===race.fieldKey)return;
+  race.fieldKey=key;
+  const rows=field.map((kart,i)=>{
+    const row=element("li","field-row"+(kart===race?" you":""));
+    const dot=element("span","field-dot");
+    dot.style.setProperty("--driver",kart.driver.color);
+    dot.setAttribute("aria-hidden","true");
+    const mark=element("span","field-effect",badges[i].glyph);
+    if(badges[i].label){
+      mark.setAttribute("role","img");mark.setAttribute("aria-label",badges[i].label);mark.title=badges[i].label;
+    }
+    row.append(element("span","field-position",i+1),dot,element("span","field-name",kart===race?"You":kart.driver.name),mark);
+    return row;
+  });
+  $("field").replaceChildren(...rows);
+}
+const roadCanvas=$("road"), roadCtx=roadCanvas.getContext("2d"), mapCanvas=$("miniMap"), mapCtx=mapCanvas.getContext("2d");
+function renderRace() {
+  paintRace(roadCtx,roadCanvas.width,roadCanvas.height,race.course,race);
+  const {map}=race.course,course=race.course,w=mapCanvas.width,h=mapCanvas.height;
+  const c=mapCtx;
+  const plot=p=>[10+p.x*(w-20),5+p.y*(h-10)];
+  c.clearRect(0,0,w,h);c.beginPath();c.moveTo(...plot(map[0]));
+  for(let i=1;i<map.length;i+=3)c.lineTo(...plot(map[i]));
+  c.closePath();c.strokeStyle="#b6abd2";c.lineWidth=2.5;c.stroke();
+  for(const marker of course.markers){
+    const [x,y]=plot(map[marker]);c.fillStyle="#ad80ff";c.fillRect(x-2,y-2,4,4);
+  }
+  for(const kart of [...race.rivals,race]){
+    const index=Math.floor(mod(kart.progress,course.length)/SEGMENT);
+    const a=plot(map[index]), b=plot(map[(index+1)%map.length]);
+    const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+    const x=a[0]-Math.sin(angle)*kart.lane*5,y=a[1]+Math.cos(angle)*kart.lane*5;
+    const size=kart===race?3.8:2.7;
+    ellipse(c,x,y,size+1,size+1,"#17182a");
+    ellipse(c,x,y,size,size,kart.driver.color);
+  }
+}
+function finishRace() {
+  race.finished=true;keyboard.clear();pointers.clear();
+  const pos=raceOrder().indexOf(race)+1;
+  const seconds=race.clock.toFixed(1);
+  $("resultsCourse").textContent=race.course.name;
+  $("resultsTitle").textContent=pos===1?"First across the line!":"Race complete";
+  $("resultPlace").textContent=pos+" / 8";
+  $("resultTime").textContent=seconds+" s";
+  $("resultScore").textContent=race.right+" / "+race.answerCount;
+  $("missed").replaceChildren();
+  showMisses($("missed"),race.misses);
+  beep("finish");
+  $("resultsDialog").showModal();
+  $("nextTrack").focus();
+}
+let previousTime=performance.now(), lastPaint=0;
+function simulate() {
+  const now=performance.now();
+  const elapsed=clamp((now-previousTime)/1000,0,.20);
+  previousTime=now;
+  if(race&&!race.finished&&!activeDialogs().length){
+    // Small physics steps preserve predictable steering and gate detection on slow frames.
+    const steps=Math.ceil(elapsed/(1/55));
+    for(let i=0;i<steps&&!race.finished&&!activeDialogs().length;i++)tickRace(elapsed/steps);
+  }
+}
+function loop(now) {
+  if(race&&now-lastPaint>=30){
+    raceHud();
+    if(!race.finished&&!activeDialogs().length)renderRace();
+    lastPaint=now;
+  }
+  requestAnimationFrame(loop);
+}
+initializeSetup();
+window.setInterval(simulate,1000/55);
+requestAnimationFrame(loop);
+</script>
+</body></html>
