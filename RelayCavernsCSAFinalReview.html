@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Relay Caverns is an offline platforming review game for Computer Science and Applications.">
+<title>Relay Caverns · CSA Final Review</title>
+<style>
+:root{color-scheme:dark;--bg:#101425;--panel:#171e34;--ink:#f4f3fe;--sub:#b9c3df;--violet:#c0a6ff;--mint:#83f3d0;--gold:#ffd676;--line:#37415d;--round:18px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#2b2447 0%,#151a2d 43%,#0e1220 100%);color:var(--ink);display:grid;place-items:center}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}[hidden]{display:none!important}
+main{width:min(1120px,100%);padding:14px clamp(8px,2vw,24px)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.brand{display:flex;gap:10px;align-items:center;min-width:0}.brand-icon{width:34px;height:34px;background:#bda6ff;clip-path:polygon(50% 0,100% 26%,100% 74%,50% 100%,0 74%,0 26%);display:grid;place-items:center;color:#25183d;font-weight:1000;font-size:23px;flex:none}.brand strong{display:block;font-weight:900;letter-spacing:.035em;font-size:clamp(18px,2.2vw,25px);line-height:1}.brand small{display:block;color:var(--sub);font-size:12px;margin-top:5px}.toolbar{display:flex;gap:6px}.tool,.secondary{border:1px solid var(--line);border-radius:10px;background:#242d47;color:var(--ink);padding:8px 11px;font-weight:700;white-space:nowrap}.tool:hover,.secondary:hover{background:#354160}.tool:disabled{opacity:.45}
+.hud{display:grid;grid-template-columns:minmax(130px,1.5fr) repeat(4,minmax(55px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-bottom:0;border-radius:var(--round) var(--round) 0 0;overflow:hidden}.stat{padding:7px clamp(6px,1.2vw,14px);background:var(--panel);min-width:0}.stat span{display:block;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:10px}.stat b{font-size:clamp(14px,2vw,21px);line-height:1.14;color:var(--ink);display:block;margin-top:2px}.stat b em{font-style:normal;font-size:.7em;color:var(--sub);margin-left:5px}.stat:nth-child(2) b{color:#ff98ab}.stat:nth-child(3) b{color:var(--gold)}.stat:nth-child(4) b{color:var(--mint)}.stat:nth-child(5) b{color:var(--violet)}
+.viewport{position:relative;isolation:isolate;border:1px solid var(--line);border-radius:0 0 var(--round) var(--round);overflow:hidden;background:#110e27;aspect-ratio:16/9;box-shadow:0 24px 85px #040613a0}.viewport canvas{outline:none;display:block;width:100%;height:100%;image-rendering:auto}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0e1329a0;padding:12px;overflow:auto}.overlay:not([hidden]){z-index:2;align-items:safe center}.panel{width:min(565px,100%);background:#161e35f8;border:1px solid #525f83;border-radius:17px;padding:clamp(14px,3.1vw,32px);box-shadow:0 17px 50px #070911b8}.splash{width:min(510px,100%)}.eyebrow{margin:0 0 6px;color:var(--mint);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:12px}.panel h1,.panel h2{margin:0 0 10px;font-weight:950;line-height:1.04;letter-spacing:-.045em}.panel h1{font-size:clamp(32px,6vw,66px)}.panel h2{font-size:clamp(20px,3vw,32px)}.panel p{margin:0 0 12px;color:var(--sub);font-size:clamp(13px,1.6vw,16px);line-height:1.35}.panel p.eyebrow{font-size:12px;color:var(--mint);line-height:1.2}.panel p:last-child{margin-bottom:0}.primary{background:var(--mint);color:#102636;border:1px solid #aaffeb;border-radius:10px;padding:10px 15px;font-weight:900;box-shadow:0 3px 0 #358778}.primary:hover{background:#bcffe9}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:14px}.hintline{display:flex;align-items:center;justify-content:space-between;gap:7px 14px;padding:8px 2px;color:var(--sub);font-size:13px;flex-wrap:wrap}.hintline p{margin:0}kbd{font:inherit;font-weight:800;color:var(--ink);background:#222a43;border:1px solid #414b67;border-bottom-width:2px;border-radius:5px;padding:0 4px;white-space:nowrap}.touch{display:none;justify-content:space-between;gap:8px;margin-top:5px;touch-action:none}.touch div{display:flex;gap:5px}.touch button{touch-action:none;min-height:42px;min-width:43px;border-radius:10px;color:var(--ink);background:#232d49;border:1px solid #505b81;font-weight:850;padding:5px 8px}.touch button.held{background:#98eadb;color:#10182b}
+.question{width:min(665px,100%)}.question .question-text{font-weight:775;letter-spacing:-.012em;font-size:clamp(15px,2.1vw,21px);color:var(--ink);line-height:1.25;white-space:pre-wrap;margin-bottom:10px}.reward{color:var(--gold);font-weight:800;font-size:13px;margin-bottom:10px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.option{text-align:left;line-height:1.24;display:flex;align-items:baseline;gap:9px;background:#232d48;border:1px solid #495673;color:var(--ink);border-radius:8px;padding:8px 9px;font-size:clamp(13px,1.55vw,16px);min-height:42px}.option:not(:disabled):hover{background:#354365;border-color:#bfaaff}.option strong{color:var(--violet)}.option.good{background:#164436;border-color:#77edc4}.option.bad{background:#552939;border-color:#ff9eab}.feedback{margin-top:10px;padding:8px 10px;border-left:3px solid var(--mint);background:#101a2e;color:var(--ink);font-size:14px;line-height:1.34}.feedback.wrong{border-color:#ff98ac}.feedback b{display:block}.review{max-height:110px;overflow:auto;margin:6px 0 0;padding-left:20px;color:var(--sub);font-size:13px}.review li{margin:0 0 6px}.power{color:var(--mint);font-weight:750}.toast{position:absolute;z-index:1;bottom:12px;left:50%;transform:translateX(-50%);background:#121a2fed;border:1px solid #7182ab;border-radius:9px;padding:6px 10px;text-align:center;max-width:90%;width:max-content;color:white;font-weight:750;font-size:clamp(11px,1.55vw,15px);pointer-events:none}
+@media(pointer:coarse),(max-width:730px){.touch{display:flex}.hintline .keys{display:none}}@media(max-width:620px){main{padding-top:8px}.top{margin-bottom:8px}.brand-icon{width:26px;height:26px;font-size:17px}.brand small{font-size:10px}.tool{font-size:12px;padding:6px}.hud{grid-template-columns:1.4fr repeat(4,.75fr);border-radius:12px 12px 0 0}.stat{padding:5px}.stat span{font-size:8px}.stat b{font-size:13px}.viewport{border-radius:0 0 12px 12px}.viewport:has(.overlay:not([hidden])){min-height:290px}.viewport:has(#quiz:not([hidden])){min-height:min(490px,72svh)}.viewport:has(.overlay:not([hidden])) canvas{height:100%;position:absolute;object-fit:cover}.overlay{padding:7px}.panel{padding:12px}.options{grid-template-columns:1fr;gap:5px}.option{min-height:30px;padding:5px 7px}.question .question-text,.panel h2{margin-bottom:6px}.feedback{font-size:12px;margin-top:6px}.actions{margin-top:8px}.hintline{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand"><div class="brand-icon" aria-hidden="true">ϟ</div><div><strong>Relay Caverns</strong><small>Computer Science and Applications final review</small></div></div>
+    <div class="toolbar"><button id="sound" class="tool" aria-pressed="false">Sound off</button><button id="pause" class="tool" disabled>Pause</button></div>
+  </header>
+  <div class="hud" aria-label="Game status">
+    <div class="stat"><span>Stage</span><b id="stage">1 / 3</b></div>
+    <div class="stat"><span>Lives</span><b id="lives">5</b></div>
+    <div class="stat"><span>Score</span><b id="score">0</b></div>
+    <div class="stat"><span>Shells</span><b id="shells">3</b></div>
+    <div class="stat"><span>Review</span><b id="accuracy">0 / 0</b></div>
+  </div>
+  <div class="viewport" id="viewport">
+    <canvas id="game" tabindex="0" width="960" height="540" aria-label="Relay Caverns platforming playfield"></canvas>
+    <div id="toast" class="toast" hidden></div>
+    <div id="menu" class="overlay">
+      <section class="panel splash" aria-labelledby="menu-title">
+        <p id="menu-kicker" class="eyebrow">Three-stage platformer</p>
+        <h1 id="menu-title">Relay Caverns</h1>
+        <p id="menu-copy">Run the relay, answer exam questions at the gates, and bring down the Kiln Warden.</p>
+        <p id="menu-detail">Correct answers earn a life or a power-up. A wrong answer costs one life. Break marked blocks from below and duck on a tunnel cap to explore.</p>
+        <ul id="missed" class="review" hidden></ul>
+        <div class="actions"><button id="menu-main" class="primary">Start run</button><button id="menu-alt" class="secondary" hidden>Restart run</button></div>
+      </section>
+    </div>
+    <div id="quiz" class="overlay" role="dialog" aria-modal="true" aria-labelledby="question-text" hidden>
+      <section class="panel question">
+        <p class="eyebrow" id="quiz-topic"></p>
+        <h2 class="question-text" id="question-text" tabindex="-1"></h2>
+        <div class="reward" id="reward"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" aria-live="polite" hidden><b id="feedback-head"></b><span id="feedback-body"></span></div>
+        <div class="actions"><button id="continue" class="primary" hidden>Continue</button></div>
+      </section>
+    </div>
+  </div>
+  <div class="touch" aria-label="Touch controls"><div><button data-key="left" aria-label="Left">◀</button><button data-key="right" aria-label="Right">▶</button><button data-key="down">Duck</button></div><div><button data-key="up">Jump</button><button data-key="throw">Throw</button></div></div>
+  <div class="hintline"><p class="keys"><kbd>←</kbd> <kbd>→</kbd> Move &nbsp; <kbd>Space</kbd> Jump &nbsp; <kbd>↓</kbd> Duck / Tunnel &nbsp; <kbd>X</kbd> Throw &nbsp; <kbd>P</kbd> Pause</p><p id="power" class="power" aria-live="polite"></p></div>
+</main>
+<script>
+'use strict';
+const BANK = {
+  'Cloud & documents': [
+    ['Which Drive role lets a classmate propose edits without directly changing the document?', ['Commenter','Viewer','Editor','Owner'], 'A Commenter can leave comments and suggest edits for approval.'],
+    ['How can you recover one paragraph from an older document version and keep the newer edits?', ['Copy the paragraph from version history','Restore the whole older version','Apply a heading style','Switch the document to view-only'], 'Copying the specific text from version history preserves the rest of the current draft.'],
+    ['What should you do before editing a cloud document with no Internet access?', ['Enable and test offline access','Change Editor access to Viewer','Rename the file after going offline','Turn revision history off'], 'Enable offline access while connected and test it. Confirm the edits sync after reconnecting.'],
+    ['Which pair fits an APA student paper?', ['Double-spaced text and a hanging indent for reference entries','Single-spaced text and a centered reference list','Double-spaced text and no in-text citations','Single-spaced text and no page numbers'], 'APA uses double spacing and hanging indents in the References list.'],
+    ['Which formatting goes with a full-block business letter?', ['Left-align the letter parts','Indent each paragraph','Center the greeting and signature','Right-align everything'], 'In full-block format, the date, greeting, body, closing, and signature start at the left margin.'],
+    ['What keeps headings consistent throughout a long Word or Docs file?', ['Apply heading styles','Add spaces in front of each heading','Resize each heading by hand','Use a new page for every heading'], 'Heading styles apply consistent formatting to headings of the same level.']
+  ],
+  'Digital citizenship & forms': [
+    ['Which response type fits “Select every school resource you use”?', ['Checkboxes','One multiple-choice selection','Short answer with number validation','A date field'], 'Checkboxes allow respondents to choose multiple options.'],
+    ['You want survey answers to be anonymous. What should the form avoid collecting?', ['Emails and student IDs','Checkbox responses','Numbers within a reasonable range','Responses from several groups'], 'Email addresses and IDs can link answers to individual students.'],
+    ['Which survey is most likely to miss students with unreliable Internet?', ['A survey available only through the class website','A survey with both a printed and an online version','A survey distributed in several classrooms','A survey with paper copies offered to everyone'], 'Online-only collection may exclude people with limited Internet access and bias the results.'],
+    ['A message urgently asks for your password through a link. What is the safest next step?', ['Verify through a known official channel','Use the link if it shows a lock icon','Reply with part of your password','Forward the link to classmates to try'], 'Use a trusted address or official channel to check the request independently.'],
+    ['What should you check before posting your edited version of someone else’s image?', ['The license permits edits and sharing, and you give the required credit','The image appears in the first search result','The image is small enough to download','The file does not show the artist’s name'], 'License terms determine which edits and sharing are permitted and which credit is required.'],
+    ['Why can a deleted public post still affect someone?', ['Other people may have saved or shared copies','Deleting a post republishes it automatically','A deleted post cannot be removed from your screen','The text always becomes part of a private message'], 'Screenshots and copies can remain after the original post is deleted.']
+  ],
+  'Spreadsheets & binary': [
+    ['A formula uses one fixed tax rate in E1. Which reference keeps that cell fixed when the formula is copied?', ['$E$1','E1','E2','F1'], 'The dollar signs fix both column E and row 1.'],
+    ['A pivot table should show total dollars by category. Which Values calculation fits?', ['Sum of dollars','Count of dollars','Maximum of categories','Average of category names'], 'Sum adds the dollar amounts in each category. Count tallies records.'],
+    ['Cells contain 0.64, 0.70, and 0.81. Which display values remain after filtering for at least 70%?', ['70% and 81%','81% only','64% and 70%','6.4%, 7.0%, and 8.1%'], '0.70 is the same value as 70%, and “at least” includes the cutoff.'],
+    ['Which function checks whether every score in a range meets a minimum cutoff?', ['Compare MIN of the range to the cutoff','Compare MAX of the range to the cutoff','Count all cells in the range','Sort the scores alphabetically'], 'If the smallest score meets the cutoff, every score in the range meets it.'],
+    ['What is binary 01000101 in decimal?', ['69','65','67','73'], 'Add the weights at the 1 bits: 64 + 4 + 1 = 69. ASCII assigns that value to capital E.'],
+    ['Which formula totals the numbers in cells C2 through C6?', ['=SUM(C2:C6)','=AVERAGE(C2:C6)','=MAX(C2:C6)','=COUNT(C2:C6)'], 'SUM adds values. AVERAGE finds the mean, MAX finds the largest, and COUNT counts numeric cells.']
+  ],
+  'Algorithms & flowcharts': [
+    ['Which flowchart symbol contains a true/false check?', ['Diamond','Rectangle','Oval','Parallelogram'], 'A diamond is a decision. Its arrows can label the Yes and No paths.'],
+    ['A program starts count at 0 and adds 1 for each value greater than 6. What is count for 3, 6, 8, 10?', ['2','3','18','4'], 'Only 8 and 10 are greater than 6. Add one for each match.'],
+    ['The total starts at 3. A loop adds 2 exactly three times. What is displayed after the loop?', ['9','6','8','12'], 'The running total is 3 → 5 → 7 → 9.'],
+    ['Which pair of tasks can use the same “count items above a cutoff” algorithm?', ['Count warm days and count scores above 80','Count warm days and sum the daily temperatures','Find the hottest day and count scores above 80','Find the smallest reading and sort the scores'], 'Both tasks examine each value and add one only when the value exceeds a cutoff.'],
+    ['An invalid code should show an error. Otherwise, the app should proceed. What goes first?', ['Check if the code is valid','Show the error before checking','Run both actions, then check','Proceed before checking'], 'Make the decision before following one of its branches.'],
+    ['What does an accumulator do in an algorithm?', ['Keeps a running value across steps','Stops every loop after one pass','Selects a random branch','Draws the arrows in a flowchart'], 'An accumulator stores a running value, such as a total, and updates it as the algorithm works.']
+  ],
+  'Networks & Internet': [
+    ['An office printer works on the local network, but websites stop loading everywhere in the office. What should you check first?', ['The router or its Internet uplink','The printer paper tray','The size of the files being printed','The screen resolution'], 'Local devices can still communicate through the LAN when the router or its outside connection is down.'],
+    ['A website opens by its current IP address, but its hostname points to an old address. What should you check?', ['DNS records and caching','The monitor cable','The file compression setting','The audio protocol'], 'DNS maps hostnames to IP addresses. A stale record or cached result can point to the old address.'],
+    ['Which addition gives traffic another path if the main Internet cable is cut?', ['A second connection on a separate physical route','A faster switch connected to the same cable','A larger local hard drive','More IP addresses on the same connection'], 'Separate physical paths provide redundancy when one connection fails.'],
+    ['Which protocol best suits a transfer that must arrive complete and in order?', ['TCP','UDP','DNS','IP alone'], 'TCP orders the data and retransmits missing data. UDP has no built-in guarantee of delivery or order.'],
+    ['Which statement about HTTPS is true?', ['It encrypts traffic to the site you connected to','It proves a site is approved by your school','It prevents all phishing','It always fixes an outdated DNS record'], 'HTTPS protects the connection. Check the domain separately before sharing private information.'],
+    ['How can visitors go online while staff records remain private?', ['Give visitors an isolated, Internet-only guest network','Give every visitor a staff login','Put users on one unrestricted network','Hide the server’s name and keep access open'], 'An isolated guest network allows Internet access without exposing private staff systems.'],
+    ['Many devices flood a website with requests until it cannot respond. What is this?', ['A distributed denial-of-service attack','A hanging indent','A DNS cache hit','A file backup'], 'DDoS traffic exhausts the service’s ability to handle normal requests.'],
+    ['Files are locked and a message demands payment. What is the likely cause?', ['Ransomware','A slide transition','An overloaded printer','A number format change'], 'Ransomware can lock files and demand payment. Report it and follow the school response plan.']
+  ],
+  'Hardware & storage': [
+    ['What happens to ordinary RAM contents when power is cut?', ['They are lost','They are copied to the SSD automatically','They turn into a permanent backup','They are stored in the CPU permanently'], 'RAM is volatile working memory. Saved data on an SSD or HDD can survive shutdown.'],
+    ['A system runs slowly because it constantly swaps active data between RAM and storage. Which upgrade most directly helps?', ['More RAM','A larger monitor','A different keyboard','A higher-capacity battery'], 'More RAM can keep more active information in memory and reduce costly paging.'],
+    ['Which backup best protects files if the room containing the main computer is damaged?', ['A verified copy at another location','A second folder on the same computer','A shortcut to the files','A drive plugged into the same computer without a copy'], 'An off-site copy survives a problem that affects the original location. Test that you can restore it.'],
+    ['Which pair of connections does a standard 2.5-inch SATA SSD use?', ['SATA data and power','Video and microphone','CPU fan and display','Keyboard and power switch'], 'The drive needs a data connection to the system and power from the supply.'],
+    ['What is the operating system’s role when an app saves a file?', ['It arranges for the data to be written to storage','It permanently stores the file in RAM','It sends the file to the display','It replaces the saved file with a pointer shape'], 'The app requests a write. The operating system manages the storage operation.'],
+    ['The firmware does not detect a new SATA drive. What is a good first troubleshooting approach?', ['Power off and check one cable connection at a time','Reinstall every program immediately','Replace all parts at once','Change the screen resolution'], 'Checking power and data connections one at a time helps isolate the cause.']
+  ],
+  'Presentations & teamwork': [
+    ['What is the main difference between a slide theme and a layout?', ['A theme sets visual style. A layout arranges content.','A theme arranges content. A layout encrypts a file.','A theme adds captions. A layout sets permissions.','A theme sorts slides. A layout crops photos.'], 'Themes make slides look consistent. Layouts position titles, text, and other placeholders.'],
+    ['Where should a presenter place extra explanation that would crowd the slide?', ['Speaker notes','The slide title','A repeated transition','A low-contrast text box'], 'Speaker notes keep useful detail available to the presenter while the visible slide stays concise.'],
+    ['What makes a chart and narrated video easier to use without relying on color or sound alone?', ['Direct chart labels and video captions','A brighter theme and faster transitions','A larger logo and background music','A pie chart with no labels and an audio link'], 'Direct labels communicate the chart’s groups, and captions provide access to the spoken content.'],
+    ['Which tool is best when viewers need to compare several exact dollar amounts?', ['A clearly labeled table','A moving animation','A photo collage','A decorative title slide'], 'A table makes precise values easy to find. A chart is often better for seeing an overall pattern.'],
+    ['What helps two student teams collaborate when they rarely work at the same time?', ['A shared document with roles, deadlines, and written feedback','A single unscheduled live meeting','Separate files with no shared notes','A group presentation with no assigned work'], 'Written feedback, named responsibilities, and deadlines make progress visible across schedules.'],
+    ['What does the 7 × 7 slide guideline encourage?', ['Up to about seven lines per slide and seven words per line','Seven typefaces per slide','Seven animations per paragraph','Exactly seven slides in every deck'], 'The guideline encourages short, readable slide text and leaves details for the presenter.']
+  ],
+  'App Lab': [
+    ['A button displays “Start” and has ID goBtn. What should onEvent use to identify the button?', ['goBtn','Start','click','setScreen'], 'App Lab event handlers refer to the Design Mode element ID.'],
+    ['When should an app read a text field if each click needs the newest value?', ['Inside the click handler, using getText','Once when the app loads','After every switch to a different app','Only after the field is cleared'], 'Reading inside the event handler gets the value at the moment of the click.'],
+    ['A shared variable starts at 1. Each click adds 2, then updates the label. What does the label show after three clicks?', ['7','3','5','1'], 'The updates are 1 → 3 → 5 → 7. The label updates after each change.'],
+    ['A round should reset both the score shown on screen and the stored score. What should Reset do?', ['Set score to 0 and update the label','Set the label to 0 only','Reload the text from the old label','Toggle the screen and keep the old variable'], 'The variable stores state. Keep the displayed value in sync with it.'],
+    ['Which expression requires at least 5 points and either a ticket or practice mode?', ['points >= 5 && (ticket || practice)','points >= 5 || (ticket && practice)','(points >= 5 && ticket) || practice','points > 5 && ticket && practice'], 'The points requirement must hold along with at least one of the two alternatives.'],
+    ['A rule should unlock at 12 points. Which values are best for testing the boundary?', ['11, 12, and 13','2, 4, and 6','20, 22, and 24','12, 12, and 12'], 'Test just below, at, and just above the cutoff to detect errors such as > in place of >=.'],
+    ['Several event handlers change the score using different rules. What is the clearest way to keep one display update?', ['Call a shared display function after each score update','Copy the display code before each update','Refresh only when the app first loads','Put the display logic into the label ID'], 'A shared function keeps display code together and refreshes after state changes.'],
+    ['In App Lab, an image is at x = 40, y = 100. Which coordinates move it right 20 and up 10?', ['x = 60, y = 90','x = 60, y = 110','x = 20, y = 90','x = 50, y = 80'], 'Screen x increases to the right, and y increases downward.']
+  ]
+};
+
+const THEMES = [
+  {name:'Sunline Yards', sky:'#392d76', low:'#eaa978', far:'#6b5898', mid:'#544578', near:'#40345d', floor:'#4e3868', trim:'#a69bf0', light:'#ffdb91', accent:'#ab94ff', fog:'#d091a7'},
+  {name:'Crystal Junction', sky:'#171c49', low:'#365786', far:'#303a70', mid:'#26305e', near:'#1e2855', floor:'#364079', trim:'#9ca7ff', light:'#8af7e1', accent:'#8cf4d8', fog:'#3b6d94'},
+  {name:'Warden Foundry', sky:'#342047', low:'#894050', far:'#6e3d64', mid:'#5a3153', near:'#382745', floor:'#58364e', trim:'#c67994', light:'#ffce79', accent:'#ff9c91', fog:'#b25462'},
+  {name:'Service Tunnel', sky:'#111637', low:'#34305b', far:'#2a2752', mid:'#222347', near:'#1f2240', floor:'#27294d', trim:'#827ac3', light:'#c2a6ff', accent:'#c2a6ff', fog:'#393d70'}
+];
+
+const W=960,H=540,FLOOR=448;
+const levelSpecs = [
+  {size:3600, gates:[[1030,'Cloud & documents'],[2120,'Digital citizenship & forms'],[3230,'Spreadsheets & binary']],
+   pits:[[665,776],[1845,1944],[2780,2900]],
+   tunnels:[[1260,1480]], arches:[[2265,2370]],
+   fleets:[[478,580],[1450,1620],[2440,2590],[2970,3125]],
+   blocks:[[285,352,'reward'],[322,352,'brick'],[359,352,'brick'],[489,321,'brick'],[530,321,'reward'],[580,375,'brick'],[829,356,'reward'],[865,356,'brick'],[902,356,'brick'],[1130,348,'brick'],[1166,348,'reward'],[1520,365,'brick'],[1556,325,'brick'],[1592,285,'reward'],[1650,401,'ledge'],[1950,348,'reward'],[1986,348,'brick'],[2428,322,'brick'],[2464,322,'reward'],[2530,375,'brick'],[2566,337,'brick'],[2602,299,'brick'],[2680,314,'ledge'],[2922,344,'reward'],[2958,344,'brick'],[3070,351,'brick'],[3106,351,'reward']]},
+  {size:3850, gates:[[1110,'Algorithms & flowcharts'],[2300,'Networks & Internet'],[3480,'Hardware & storage']],
+   pits:[[644,776],[1700,1834],[2690,2820],[3145,3270]],
+   tunnels:[[1390,1552]], arches:[[1995,2065],[2920,2995]],
+   fleets:[[367,540],[1200,1310],[1520,1640],[2074,2245],[2418,2640],[3002,3135],[3300,3435]],
+   blocks:[[230,348,'reward'],[266,348,'brick'],[340,322,'ledge'],[552,347,'reward'],[812,372,'brick'],[848,330,'brick'],[884,288,'reward'],[940,290,'ledge'],[1240,348,'reward'],[1276,348,'brick'],[1510,347,'brick'],[1546,347,'reward'],[1855,358,'reward'],[1891,358,'brick'],[2150,352,'brick'],[2186,352,'reward'],[2450,322,'reward'],[2486,322,'brick'],[2590,351,'brick'],[2626,351,'reward'],[2842,347,'reward'],[3040,350,'brick'],[3076,350,'reward'],[3320,352,'reward'],[3356,352,'brick']]},
+  {size:4610, gates:[[1175,'Presentations & teamwork'],[2425,'App Lab']],
+   pits:[[704,835],[1715,1853],[2688,2823],[3130,3267]],
+   tunnels:[[1480,1660]], arches:[[2010,2080],[2930,3020]],
+   fleets:[[390,579],[900,1095],[1280,1390],[1555,1690],[2100,2334],[2515,2635],[2850,2905],[3290,3455]],
+   blocks:[[254,351,'reward'],[290,351,'brick'],[326,351,'brick'],[520,327,'ledge'],[616,352,'reward'],[862,342,'reward'],[898,342,'brick'],[947,375,'brick'],[983,337,'reward'],[1019,301,'brick'],[1315,335,'reward'],[1351,335,'brick'],[1575,345,'reward'],[1886,350,'brick'],[1922,350,'reward'],[2190,354,'brick'],[2226,354,'reward'],[2340,348,'reward'],[2376,348,'brick'],[2850,350,'reward'],[3290,353,'brick'],[3326,353,'reward'],[3410,354,'reward']],
+   arena:3590}
+];
+const $=id=>document.getElementById(id);
+const view=$('game'), ctx=view.getContext('2d');
+const input=new Set(), queued=new Set();
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
+const overlap=(a,b)=>a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.h && a.y+a.h>b.y;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const number=new Intl.NumberFormat('en-US');
+const START_LIVES=5, PLAYER_W=28, STAND=39, DUCK=21;
+const rewardCycle=['life','shield','shells','spring'];
+const rewardLabels={life:'+1 life',shield:'One-hit shield',shells:'+4 shells',spring:'High jump for 16 seconds'};
+const bindings={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'down',KeyS:'down',ArrowUp:'up',KeyW:'up',Space:'up',KeyX:'throw',KeyF:'throw',KeyE:'enter'};
+const allTopics=Object.keys(BANK);
+let state, audioCtx, soundOn=false;
+let menuAction=()=>newRun(), alternateAction=()=>newRun();
+
+function shuffle(items){
+  const result=[...items];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+function tone(name){
+  if(!soundOn)return;
+  try{
+    audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    const notes={jump:[290,520,.10],coin:[670,960,.09],break:[155,68,.13],throw:[240,98,.12],good:[440,880,.23],bad:[250,106,.24],gate:[295,605,.20],hit:[160,60,.27],power:[400,780,.22],win:[420,1050,.5]};
+    const [a,b,len]=notes[name]||notes.coin;
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain(), t=audioCtx.currentTime;
+    o.type=name==='break'?'triangle':'square';
+    o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+len);
+    g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+len);
+  }catch{}
+}
+$('sound').onclick=()=>{
+  soundOn=!soundOn;
+  $('sound').textContent=soundOn?'Sound on':'Sound off';
+  $('sound').setAttribute('aria-pressed',String(soundOn));
+  if(soundOn)tone('coin');
+  if(state?.mode==='play')view.focus({preventScroll:true});
+};
+function hud(){
+  const p=state.player;
+  const stageName=THEMES[state.stage].name;
+  const stage=$('stage');
+  stage.textContent=(state.stage+1)+' / 3';
+  const extra=document.createElement('em');extra.textContent=state.room?'Tunnel':stageName;
+  if(window.innerWidth>840)stage.append(extra);
+  $('lives').textContent='♥ '+state.lives;
+  $('score').textContent=number.format(state.score);
+  $('shells').textContent=state.ammo;
+  $('accuracy').textContent=state.correct+' / '+state.answered;
+  const effects=[p?.shield?'Shield ready':'',p?.spring>0?'High jump '+Math.ceil(p.spring/60)+'s':''].filter(Boolean);
+  const power=effects.join(' · ');
+  if($('power').textContent!==power)$('power').textContent=power;
+  $('pause').disabled=state.mode==='menu'||state.mode==='quiz'||state.mode==='gameover'||state.mode==='won';
+  $('pause').textContent=state.mode==='paused'?'Resume':'Pause';
+}
+function toast(message,frames=125){
+  $('toast').textContent=message;
+  $('toast').hidden=false;
+  state.toast=frames;
+}
+function clearButtons(){
+  input.clear();queued.clear();
+  document.querySelectorAll('.touch .held').forEach(button=>button.classList.remove('held'));
+}
+function press(key){
+  if(!input.has(key))queued.add(key);
+  input.add(key);
+}
+function edge(key){const hit=queued.has(key);if(hit)queued.delete(key);return hit;}
+function menu(type){
+  state.mode=type;
+  clearButtons();
+  $('quiz').hidden=true;
+  $('menu').hidden=false;
+  const missed=$('missed');
+  missed.replaceChildren();
+  missed.hidden=true;
+  const sections={
+    menu:['Three-stage platformer','Relay Caverns','Run the relay, answer exam questions at the gates, and bring down the Kiln Warden.','Correct answers earn a life or a power-up. A wrong answer costs one life. Break marked blocks from below and duck on a tunnel cap to explore.','Start run',''],
+    paused:['Game paused','Take a breather','Resume your run when you’re ready.','Move with arrows or A/D. Jump with Space or W. Duck with ↓ or S. Throw with X.','Resume','Restart run'],
+    gameover:['Checkpoint reached','Out of lives',state.correct+' / '+state.answered+' correct · '+number.format(state.score)+' points','Retry from the last checkpoint with three lives. Review your missed concepts below.','Retry checkpoint','Restart run'],
+    won:['Warden defeated','Relay complete',state.correct+' / '+state.answered+' correct · '+number.format(state.score)+' points · '+state.coins+' coins','Each run draws different questions. Review any missed concepts below.','Play again','']
+  };
+  const [kicker,title,copy,detail,main,alt]=sections[type];
+  $('menu-kicker').textContent=kicker;$('menu-title').textContent=title;
+  $('menu-copy').textContent=copy;$('menu-detail').textContent=detail;
+  if((type==='won'||type==='gameover') && !state.misses.length)$('menu-detail').textContent=type==='won'?'No missed questions this run. Play again for a new question draw.':'Retry from the last checkpoint with three lives.';
+  $('menu-main').textContent=main;
+  $('menu-alt').hidden=!alt;$('menu-alt').textContent=alt;
+  if(type==='gameover'||type==='won'){
+    for(const miss of state.misses){
+      const li=document.createElement('li');li.textContent=miss.topic+' — '+miss.explanation;missed.append(li);
+    }
+    missed.hidden=!state.misses.length;
+  }
+  menuAction=type==='paused'?resume:type==='gameover'?retryCheckpoint:newRun;
+  alternateAction=newRun;
+  hud();
+  $('menu-main').focus({preventScroll:true});
+}
+$('menu-main').onclick=()=>menuAction();
+$('menu-alt').onclick=()=>alternateAction();
+function resume(){
+  clearButtons();state.mode='play';$('menu').hidden=true;view.focus({preventScroll:true});hud();
+}
+$('pause').onclick=()=>{
+  if(state.mode==='play')menu('paused');
+  else if(state.mode==='paused')resume();
+};
+function newRun(){
+  clearButtons();
+  state={
+    mode:'play',stage:0,room:null,world:null,player:null,camera:0,time:0,lifeFrames:0,toast:0,
+    lives:START_LIVES,score:0,ammo:3,coins:0,correct:0,answered:0,misses:[],
+    decks:Object.fromEntries(allTopics.map(topic=>[topic,shuffle(BANK[topic])])),
+    bossDeck:shuffle(allTopics),quiz:null,particles:[],projectiles:[],bolts:[],checkpoint:78
+  };
+  $('menu').hidden=true;$('quiz').hidden=true;$('toast').hidden=true;
+  loadStage(0);
+  view.focus({preventScroll:true});tone('gate');
+}
+function floorParts(size,pits){
+  let x=0;const result=[];
+  for(const [a,b] of [...pits,[size,size]]){
+    if(a>x)result.push({x,y:FLOOR,w:a-x,h:H-FLOOR+80,type:'floor'});
+    x=b;
+  }
+  return result;
+}
+function makeBlocks(rows,offset=0){
+  const prizes=['shield','shells','spring','life'];
+  let counter=offset;
+  return rows.map(([x,y,type])=>({x,y,w:type==='ledge'?84:36,h:type==='ledge'?19:34,type,
+    prize:type==='reward'?prizes[(counter++)%prizes.length]:null,broken:false,used:false,bump:0}));
+}
+function makeWorld(index){
+  const spec=levelSpecs[index];
+  const floors=floorParts(spec.size,spec.pits);
+  const tunnels=spec.tunnels.map(([x,exit],i)=>({x,y:FLOOR-69,w:76,h:69,type:'tunnel',exit,i}));
+  const gates=spec.gates.map(([x,topic],i)=>({x,y:0,w:22,h:FLOOR,topic,type:'gate',open:false,i}));
+  const enemies=spec.fleets.map(([a,b],i)=>({x:a,y:FLOOR-30,w:39,h:30,a,b,dead:false,dir:i%2?1:-1,speed:1.0+index*.23+(i%3)*.14,phase:i*11}));
+  const coins=[];
+  for(const [a,b] of spec.pits){
+    for(let i=0;i<5;i++)coins.push({x:a-28+i*(b-a+56)/4,y:FLOOR-55-Math.sin(i*Math.PI/4)*47,kind:'coin'});
+  }
+  for(let i=0;i<spec.blocks.length;i+=4){
+    const [x,y]=spec.blocks[i];
+    coins.push({x:x+14,y:y-23,kind:'coin'});
+  }
+  for(const x of [160,194,414,958,1220,2035,2170,2630,2998,3350]){
+    if(x<spec.size-100&&floors.some(f=>x>f.x+5&&x<f.x+f.w-5))coins.push({x,y:FLOOR-23,kind:'coin'});
+  }
+  return {size:spec.size,floors,gates,tunnels,enemies,coins,blocks:makeBlocks(spec.blocks,index+1),
+    arches:spec.arches.map(([a,b])=>({x:a,y:225,w:b-a,h:FLOOR-25-225,type:'arch'})),
+    signs:index===0?[[195,'SPACE to jump'],[380,'X to throw'],[626,'Hold jump over gaps'],[1245,'↓ into tunnel'],[2195,'↓ to duck']]:[],
+    arena:spec.arena,boss:spec.arena?{x:4250,y:FLOOR-102,w:104,h:102,health:3,open:false,active:false,waiting:0,shoot:76,hit:0,dead:0}:null,
+    tunnelWorld:null,portal:spec.arena?null:spec.size-112};
+}
+function makeTunnel(index,exit){
+  const coins=Array.from({length:10},(_,i)=>({x:150+i*51,y:i%3===1?FLOOR-103:FLOOR-28,kind:'coin'}));
+  const blocks=makeBlocks([[230,350,'reward'],[266,350,'brick'],[368,365,'brick'],[404,327,'brick'],[440,289,'reward'],[598,350,'reward']],index);
+  return {size:960,floors:floorParts(960,[]),gates:[],tunnels:[],enemies:[],coins,blocks,arches:[],
+    signs:[[210,'Supply cache'],[770,'Exit to surface']],portal:845,exit,boss:null};
+}
+function loadStage(index){
+  state.stage=index;state.world=makeWorld(index);state.room=null;
+  state.checkpoint=76;state.bolts=[];state.projectiles=[];state.particles=[];
+  state.ammo=Math.max(state.ammo,3);
+  placePlayer(state.checkpoint);
+  toast(THEMES[index].name+' · Stage '+(index+1),140);
+  hud();
+}
+function scene(){return state.room||state.world;}
+function placePlayer(x){
+  const old=state.player;
+  state.player={x,y:FLOOR-STAND,vx:0,vy:0,w:PLAYER_W,h:STAND,ground:true,facing:1,
+    shield:old?.shield||false,spring:old?.spring||0,immune:75,coyote:5,buffer:0,throwClock:0};
+  state.camera=clamp(x-W*.34,0,scene().size-W);
+  state.projectiles=[];state.bolts=[];
+}
+function retryCheckpoint(){
+  state.lives=3;state.room=null;state.ammo=Math.max(3,state.ammo);
+  placePlayer(state.checkpoint);
+  const boss=state.world.boss;
+  if(boss?.active&&boss.health>0&&!boss.open&&!boss.waiting)boss.waiting=34;
+  resume();
+  toast('Checkpoint retry · 3 lives');
+}
+function loseLife(message){
+  if(state.mode!=='play')return;
+  state.lives--;tone('hit');
+  if(state.lives<=0){state.lives=0;state.room=null;menu('gameover');return;}
+  state.room=null;placePlayer(state.checkpoint);
+  toast(message+' · −1 life');
+  hud();
+}
+function hurt(p,message){
+  if(p.immune>0)return;
+  if(p.shield){
+    p.shield=false;p.immune=100;tone('hit');toast('Shield absorbed the hit');hud();return;
+  }
+  loseLife(message);
+}
+function pickup(kind){
+  const p=state.player;
+  if(kind==='coin'){
+    state.coins++;state.score+=25;
+    if(state.coins%25===0){state.lives++;toast('25 coins · +1 life');tone('power');}
+    else tone('coin');
+  }else{
+    state.score+=50;
+    if(kind==='life')state.lives++;
+    if(kind==='shield')p.shield=true;
+    if(kind==='shells')state.ammo=Math.min(30,state.ammo+4);
+    if(kind==='spring')p.spring=960;
+    toast(rewardLabels[kind]);tone('power');
+  }
+  hud();
+}
+function openTunnel(t){
+  state.world.tunnelWorld??=makeTunnel(t.i+state.stage,t.exit);
+  state.room=state.world.tunnelWorld;
+  placePlayer(80);clearButtons();
+  toast('Service tunnel · get supplies, then follow the exit sign',150);tone('gate');hud();
+}
+function leaveTunnel(){
+  const exit=state.room.exit;
+  state.room=null;
+  placePlayer(exit);
+  clearButtons();toast('Back on the surface');tone('gate');hud();
+}
+function burst(x,y,color,count=12){
+  for(let i=0;i<count;i++)state.particles.push({x,y,vx:(Math.random()-.5)*6,vy:-1-Math.random()*5,life:22+Math.random()*15,color,s:2+Math.random()*4});
+}
+function blocksOf(zone){
+  return [...zone.floors,...zone.blocks.filter(b=>!b.broken),...zone.arches,...zone.tunnels,...zone.gates.filter(g=>!g.open)];
+}
+function bumpBlock(b){
+  if(b.type==='brick'){
+    b.broken=true;state.score+=80;burst(b.x+18,b.y+17,'#e1a7ef');tone('break');hud();
+  }
+  if(b.type==='reward'&&!b.used){
+    b.used=true;b.bump=15;state.score+=120;
+    burst(b.x+18,b.y+5,'#ffe18a');
+    pickup(b.prize);
+  }
+}
+function projectileHits(p,zone,solids){
+  p.age++;p.x+=p.vx;p.y+=p.vy;p.vy=Math.min(7.5,p.vy+.29);
+  if(p.age>105||p.x<0||p.x>zone.size||p.y>H+95){p.dead=true;return;}
+  for(const s of solids){
+    if(!overlap(p,s))continue;
+    if(p.vy>=0&&p.y+p.h-p.vy<=s.y+2){
+      p.y=s.y-p.h;p.vy=p.vy>2.6?-p.vy*.36:0;
+    }else{
+      if(s.type==='brick'||s.type==='reward')bumpBlock(s);
+      p.dead=true;
+      burst(p.x+p.w/2,p.y+p.h/2,'#93efdf',5);
+      return;
+    }
+  }
+  for(const e of zone.enemies){
+    if(!p.dead&&!e.dead&&overlap(p,e)){
+      e.dead=true;p.dead=true;state.score+=150;
+      burst(e.x+20,e.y+15,'#90f4d7');tone('break');hud();
+    }
+  }
+  const b=zone.boss;
+  if(!p.dead&&b?.active&&b.health>0&&overlap(p,b)){
+    p.dead=true;
+    if(b.open&&b.hit<=0)hitBoss(b);
+    else burst(p.x,p.y,'#c4b0ff',8);
+  }
+}
+function throwShell(p){
+  if(!state.ammo){toast('Stomp a Scrapback or find a shell cache');return;}
+  state.ammo--;p.throwClock=19;
+  const x=p.facing===1?p.x+p.w:p.x-16;
+  state.projectiles.push({x,y:p.y+(p.h===DUCK?5:14),w:17,h:13,vx:10.8*p.facing,vy:p.h===DUCK?0:-1.3,age:0,dead:false});
+  tone('throw');hud();
+}
+function hitBoss(b){
+  b.health--;b.open=false;b.hit=38;state.score+=550;
+  burst(b.x+46,b.y+50,'#ffd387',23);tone('hit');
+  state.bolts=[];
+  if(b.health>0){
+    b.waiting=72;
+    toast('Warden hit · '+b.health+' armor plates left');
+  }else{
+    b.dead=95;state.score+=1000;
+    toast('The Kiln Warden is down!',95);tone('win');
+  }
+  hud();
+}
+function takeQuestion(topic,callback,heading){
+  if(state.mode!=='play')return;
+  if(!state.decks[topic].length)state.decks[topic]=shuffle(BANK[topic]);
+  const [question,answers,explanation]=state.decks[topic].pop();
+  const choices=shuffle(answers.map((label,i)=>({label,correct:i===0})));
+  const prize=rewardCycle[state.correct%rewardCycle.length];
+  state.quiz={topic,choices,explanation,prize,callback,selected:null};
+  state.mode='quiz';clearButtons();$('toast').hidden=true;
+  $('quiz-topic').textContent=heading+' · '+topic;
+  $('question-text').textContent=question;
+  $('reward').textContent='Correct earns '+rewardLabels[prize]+' · Incorrect costs 1 life';
+  $('options').replaceChildren();
+  for(const [i,choice] of choices.entries()){
+    const button=document.createElement('button');
+    button.className='option';
+    const letter=document.createElement('strong');
+    letter.textContent='ABCD'[i];
+    const label=document.createElement('span');
+    label.textContent=choice.label;
+    button.append(letter,label);
+    button.onclick=()=>answer(i);
+    $('options').append(button);
+  }
+  $('feedback').hidden=true;$('continue').hidden=true;
+  $('quiz').hidden=false;
+  $('question-text').focus({preventScroll:true});
+  hud();tone('gate');
+}
+function answer(index){
+  const q=state.quiz;
+  if(state.mode!=='quiz'||q.selected!==null||!q.choices[index])return;
+  q.selected=index;state.answered++;
+  const correct=q.choices[index].correct;
+  for(const [i,button] of [...$('options').children].entries()){
+    button.disabled=true;
+    if(q.choices[i].correct)button.classList.add('good');
+    else if(i===index)button.classList.add('bad');
+  }
+  if(correct){
+    state.correct++;pickup(q.prize);state.score+=200;
+    $('feedback-head').textContent='Correct · '+rewardLabels[q.prize];tone('good');
+  }else{
+    state.lives=Math.max(0,state.lives-1);
+    state.misses.push({topic:q.topic,explanation:q.explanation});
+    $('feedback-head').textContent='Incorrect · −1 life';tone('bad');
+  }
+  $('feedback').classList.toggle('wrong',!correct);
+  $('feedback-body').textContent=q.explanation;
+  $('feedback').hidden=false;
+  $('continue').hidden=false;
+  $('continue').textContent=state.lives>0?'Continue':'See results';
+  $('continue').focus({preventScroll:true});
+  hud();
+}
+function finishQuestion(){
+  if(state.mode!=='quiz'||state.quiz.selected===null)return;
+  const q=state.quiz;state.quiz=null;
+  $('quiz').hidden=true;clearButtons();
+  if(state.lives<=0){menu('gameover');return;}
+  state.mode='play';q.callback();view.focus({preventScroll:true});hud();
+}
+$('continue').onclick=finishQuestion;
+function activateGate(g){
+  takeQuestion(g.topic,()=>{
+    g.open=true;
+    state.checkpoint=g.x+46;
+    placePlayer(state.checkpoint);
+    state.score+=100;
+    toast('Relay gate cleared · checkpoint saved');
+  },'Relay gate '+(state.world.gates.filter(g=>g.open).length+1));
+}
+function challengeBoss(b){
+  b.waiting=0;
+  takeQuestion(state.bossDeck[3-b.health],()=>{
+    b.open=true;
+    b.shoot=60;
+    if(state.ammo<4)state.ammo=4;
+    state.bolts=[];
+    toast('Shield down · throw shells at the Warden',150);
+  },'Warden shield '+(4-b.health)+' / 3');
+}
+function bossStep(zone,p){
+  const b=zone.boss;
+  if(!b)return;
+  if(!b.active&&p.x>zone.arena+90){
+    b.active=true;
+    state.checkpoint=zone.arena+68;
+    b.waiting=34;
+    toast('Kiln Warden · answer to drop its shield');
+  }
+  if(!b.active)return;
+  if(b.health<=0){if(--b.dead===0)menu('won');return;}
+  if(b.hit>0)b.hit--;
+  const goal=4248+Math.sin(state.time*.017)*(65+12*(3-b.health));
+  b.x=lerp(b.x,goal,.12);
+  if(b.waiting>0&&--b.waiting===0){challengeBoss(b);return;}
+  if(--b.shoot<=0){
+    const high=(state.time%2===0)!=(b.health===2), dir=p.x<b.x?-1:1;
+    state.bolts.push({x:b.x+b.w/2,y:FLOOR-(high?43:17),w:24,h:13,vx:(6.5+(3-b.health)*1.3)*dir,dead:false});
+    b.shoot=85-(3-b.health)*14;
+  }
+  if(!state.ammo&&!p.throwClock&&state.time%85===0){
+    state.ammo=2;toast('Warden arena · +2 spare shells');hud();
+  }
+  for(const f of state.bolts){
+    f.x+=f.vx;
+    if(f.x<zone.arena||f.x>zone.size)f.dead=true;
+    if(!f.dead&&overlap(p,f)){f.dead=true;hurt(p,'Arc bolt');if(state.player!==p||state.mode!=='play')return;}
+  }
+  state.bolts=state.bolts.filter(f=>!f.dead);
+  if(overlap(p,b)&&b.hit<=0){
+    if(p.vy>1&&p.lastFoot<=b.y+12&&b.open){p.vy=-9;hitBoss(b);}
+    else hurt(p,'Warden collision');
+  }
+}
+function movePlayer(q,zone,solids){
+  const down=input.has('down'), oldH=q.h, bottom=q.y+q.h;
+  if(down&&q.ground){q.h=DUCK;q.y=bottom-q.h;}
+  else if(oldH===DUCK){
+    const tall={...q,y:bottom-STAND,h:STAND};
+    if(!solids.some(o=>overlap(tall,o))){q.h=STAND;q.y=tall.y;}
+  }
+  const direction=Number(input.has('right'))-Number(input.has('left'));
+  if(direction)q.facing=direction;
+  q.vx=lerp(q.vx,direction*(q.h===DUCK?2.65:5.35),q.ground?.31:.17);
+  if(!direction&&Math.abs(q.vx)<.08)q.vx=0;
+  if(edge('up'))q.buffer=8;
+  q.buffer=Math.max(0,q.buffer-1);
+  q.coyote=q.ground?7:Math.max(0,q.coyote-1);
+  if(q.buffer&&q.coyote&&q.h===STAND){
+    q.vy=q.spring>0?-16.2:-13.7;
+    q.ground=false;q.coyote=0;q.buffer=0;
+    tone('jump');
+  }
+  if(!input.has('up')&&q.vy<-5.2)q.vy=-5.2;
+  if(edge('throw')&&q.throwClock<1)throwShell(q);
+  q.throwClock=Math.max(0,q.throwClock-1);
+  q.immune=Math.max(0,q.immune-1);
+  if(q.spring>0&&--q.spring%60===0)hud();
+  q.x=clamp(q.x+q.vx,0,zone.size-q.w);
+  for(const s of solids){
+    if(!overlap(q,s))continue;
+    if(q.vx>0)q.x=s.x-q.w;
+    else if(q.vx<0)q.x=s.x+s.w;
+    q.vx=0;
+  }
+  q.vy=Math.min(13,q.vy+.56);
+  q.lastFoot=q.y+q.h;
+  q.y+=q.vy;q.ground=false;
+  for(const s of solids){
+    if(!overlap(q,s))continue;
+    if(q.vy>0){
+      q.y=s.y-q.h;q.vy=0;q.ground=true;
+    }else if(q.vy<0){
+      q.y=s.y+s.h;q.vy=0;
+      bumpBlock(s);
+    }
+  }
+}
+function step(){
+  if(state.mode!=='play')return;
+  state.time++;
+  if(state.toast>0&&--state.toast===0)$('toast').hidden=true;
+  const zone=scene(), p=state.player, solids=blocksOf(zone);
+  const wantsTunnel=edge('down')||edge('enter');
+  movePlayer(p,zone,solids);
+  if(p.y>H+90){loseLife('Pitfall');return;}
+  let onTunnel=null;
+  for(const t of zone.tunnels){
+    if(p.x+p.w/2>t.x+8&&p.x+p.w/2<t.x+t.w-8&&Math.abs(p.y+p.h-t.y)<3&&p.ground){
+      onTunnel=t;
+      if(wantsTunnel){openTunnel(t);return;}
+    }
+  }
+  state.tunnelHint=Boolean(onTunnel);
+  for(const g of zone.gates){
+    if(!g.open&&p.x+p.w>g.x-32&&p.x<g.x){activateGate(g);return;}
+  }
+  for(const coin of zone.coins){
+    if(!coin.taken&&overlap(p,{x:coin.x-8,y:coin.y-10,w:16,h:20})){
+      coin.taken=true;pickup(coin.kind);
+      burst(coin.x,coin.y,'#ffd785',6);
+    }
+  }
+  for(const e of zone.enemies){
+    if(e.dead)continue;
+    e.x+=e.dir*e.speed;if(e.x<e.a||e.x>e.b)e.dir*=-1;
+    if(!overlap(p,e))continue;
+    if(p.vy>0&&p.lastFoot<=e.y+11){
+      e.dead=true;p.y=e.y-p.h;p.vy=input.has('up')?-10.8:-7.2;state.ammo=Math.min(30,state.ammo+1);
+      state.score+=125;burst(e.x+20,e.y+15,'#92efd9');tone('coin');hud();
+    }else{
+      hurt(p,'Scrapback hit');
+      if(state.player!==p||state.mode!=='play')return;
+    }
+  }
+  state.projectiles.forEach(s=>projectileHits(s,zone,solids));
+  state.projectiles=state.projectiles.filter(p=>!p.dead);
+  zone.blocks.forEach(b=>{if(b.bump>0)b.bump--;});
+  bossStep(zone,p);
+  if(state.player!==p||state.mode!=='play')return;
+  if(zone.portal&&p.x+p.w>zone.portal+16){
+    if(state.room)leaveTunnel();
+    else loadStage(state.stage+1);
+    return;
+  }
+  for(const bit of state.particles){bit.x+=bit.vx;bit.y+=bit.vy;bit.vy+=.25;bit.life--;}
+  state.particles=state.particles.filter(bit=>bit.life>0);
+  state.camera=lerp(state.camera,clamp(p.x-W*.35,0,zone.size-W),.12);
+}
+
+window.addEventListener('keydown',event=>{
+  const {code,key}=event;
+  if(code==='Escape'||code==='KeyP'){
+    if(state.mode==='play'||state.mode==='paused'){
+      event.preventDefault();
+      if(!event.repeat)$('pause').click();
+      return;
+    }
+  }
+  if(state.mode==='quiz'){
+    if(event.repeat)return;
+    if(state.quiz.selected===null){
+      const letter='abcd'.indexOf(key.toLowerCase()), digit='1234'.indexOf(key);
+      if(letter>=0||digit>=0){event.preventDefault();answer(Math.max(letter,digit));}
+    }else if(code==='Enter'&&document.activeElement!==$('continue')){
+      event.preventDefault();finishQuestion();
+    }
+    return;
+  }
+  const keyName=bindings[code];
+  if(keyName&&state.mode==='play'&&!(code==='Space'&&document.activeElement?.tagName==='BUTTON')){
+    event.preventDefault();
+    if(!event.repeat)press(keyName);
+  }
+});
+window.addEventListener('keyup',event=>{if(bindings[event.code])input.delete(bindings[event.code]);});
+window.addEventListener('blur',()=>{
+  clearButtons();
+  if(state?.mode==='play')menu('paused');
+});
+window.addEventListener('resize',()=>{if(state)hud();});
+document.querySelectorAll('.touch button').forEach(button=>{
+  const action=button.dataset.key;
+  button.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    if(state.mode!=='play')return;
+    button.setPointerCapture(e.pointerId);button.classList.add('held');press(action);
+  });
+  const release=()=>{button.classList.remove('held');input.delete(action);};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(event=>button.addEventListener(event,release));
+});
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));}
+function polygon(points,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);
+  for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);
+  ctx.closePath();ctx.fill();
+}
+function circle(x,y,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+function label(text,x,y,color,size=14,align='left'){
+  ctx.fillStyle=color;ctx.font='800 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.fillText(text,x,y);ctx.textAlign='left';
+}
+const randomAt=n=>((Math.sin(n*132.7+11.31)*43758.5453)%1+1)%1;
+function sunset(theme,t){
+  const shade=ctx.createLinearGradient(0,0,0,FLOOR);
+  shade.addColorStop(0,theme.sky);shade.addColorStop(1,theme.low);
+  rect(0,0,W,H,shade);
+  const cam=state.camera;
+  if(t===0){
+    circle(748-cam*.055,112,60,'#f9b88455');circle(748-cam*.055,112,49,'#ffe3ab');
+    for(let i=0;i<5;i++)rect(700-cam*.055,123+i*8,93,1.5,'#eea48a90');
+  }else{
+    for(let i=0;i<75;i++){
+      const x=(randomAt(i+40)*1150-cam*.07+1150)%1150;
+      const y=26+randomAt(i*5.57)*212;
+      const pulse=.45+Math.sin(state.time*.025+i)*.23;
+      ctx.globalAlpha=pulse;rect(x,y,i%9===0?3:1.5,i%9===0?3:1.5,theme.light);
+    }
+    ctx.globalAlpha=1;
+    if(t===1){
+      circle(770-cam*.055,103,43,'#d1e8ff94');
+      circle(789-cam*.055,89,44,'#252a57');
+    }
+  }
+  for(let layer=0;layer<3;layer++){
+    const height=[242,312,373][layer], stride=[86,102,75][layer], speed=[.14,.27,.42][layer];
+    const first=Math.floor(cam*speed/stride)-1, offset=-cam*speed;
+    const col=[theme.far,theme.mid,theme.near][layer];
+    for(let i=first;i<first+Math.ceil(W/stride)+4;i++){
+      const x=i*stride+offset, val=randomAt(i+layer*123.4+t*16), top=height-37-66*val;
+      if(t===0&&layer===0){
+        polygon([[x-6,FLOOR],[x-6,height+45],[x+stride*.51,top],[x+stride+13,height+42],[x+stride+13,FLOOR]],col);
+      }else if(t===1||t===3){
+        polygon([[x-3,FLOOR],[x-3,top+110],[x+stride*.44,top],[x+stride*.70,top+12],[x+stride+4,top+96],[x+stride+4,FLOOR]],col);
+        if(layer===2&&val>.43){
+          polygon([[x+12,top+90],[x+19,top+32],[x+30,top+47],[x+36,top+95]],'#5364a481');
+          polygon([[x+19,top+32],[x+29,top+47],[x+24,top+79]],'#94e5e867');
+        }
+      }else{
+        const width=stride*(.61+val*.3);
+        rect(x,top,width,FLOOR-top,col);
+        rect(x-3,top-5,width+6,5,col);
+        if(val>.6)rect(x+width*.60,top-27,7,26,col);
+        if(layer>0){
+          for(let j=0;j<5;j++)if(randomAt(i*5.2+j)>.37)rect(x+11+j%2*14,top+19+j*17,5,3,t===2?'#f3a36983':'#ffe3a857');
+        }
+      }
+    }
+  }
+  for(let i=0;i<18;i++){
+    const x=((randomAt(i+.5)*1030-cam*.19+1060)%1060), y=221+randomAt(i+87)*195;
+    const drift=Math.sin(state.time*.018+i)*8;
+    ctx.globalAlpha=.38+.22*Math.cos(state.time*.025+i);
+    rect(x,y+drift,i%5===0?3:2,2,theme.light);
+  }
+  ctx.globalAlpha=1;
+}
+function floorArt(f,t){
+  rect(f.x,f.y,f.w,f.h,t.floor);
+  rect(f.x,f.y,f.w,6,t.trim);
+  rect(f.x,f.y+6,f.w,5,t.light);
+  rect(f.x,f.y+11,f.w,4,'#292039');
+  rect(f.x,f.y+15,f.w,9,'#ffffff11');
+  const start=Math.max(Math.floor(f.x/41),Math.floor((state.camera-55)/41));
+  const end=Math.min(Math.ceil((f.x+f.w)/41),Math.ceil((state.camera+W+55)/41));
+  for(let i=start;i<end;i++){
+    const x=Math.max(f.x,i*41), span=Math.min(f.x+f.w-x,37);
+    if(span<1)continue;
+    const y=f.y+30+4*(i%2);
+    rect(x+1,y,span-1,16,i%3===0?'#1b1a3460':'#ffffff16');
+    rect(x+3,y+3,Math.max(0,span-9),2,'#ffffff20');
+    rect(x+6,y+31,Math.max(0,span-9),9,'#20172f68');
+  }
+  rect(f.x,f.y+15,2,62,'#16132788');rect(f.x+f.w-2,f.y+10,2,70,'#16132788');
+}
+function blockArt(b,t){
+  const y=b.y-Math.sin(b.bump/15*Math.PI)*7;
+  if(b.type==='brick'){
+    rect(b.x,y,b.w,b.h,'#382548');
+    rect(b.x+1,y+1,b.w-2,5,'#e8a8d8');
+    rect(b.x+3,y+6,29,23,'#865685');
+    rect(b.x+5,y+8,12,8,'#b078a7');
+    rect(b.x+19,y+8,11,8,'#a1699a');
+    rect(b.x+5,y+18,25,7,'#734473');
+    rect(b.x+3,y+29,30,3,'#452d59');
+  }else if(b.type==='ledge'){
+    rect(b.x,y,b.w,b.h,'#2b2d51');rect(b.x,y,b.w,5,t.accent);
+    for(let i=8;i<b.w-6;i+=15)rect(b.x+i,y+9,5,3,'#dedaff70');
+  }else{
+    const lit=!b.used;
+    rect(b.x,y,b.w,b.h,lit?'#74482e':'#4b415e');
+    rect(b.x+2,y+1,b.w-4,5,lit?'#ffecaf':'#8c829a');
+    rect(b.x+3,y+6,b.w-6,b.h-10,lit?'#e9964b':'#686079');
+    rect(b.x+5,y+8,b.w-10,b.h-14,lit?'#ffce72':'#7a718a');
+    const cx=b.x+18, cy=y+17;
+    if(lit) polygon([[cx,cy-8],[cx+2,cy-3],[cx+8,cy],[cx+2,cy+2],[cx,cy+8],[cx-2,cy+2],[cx-8,cy],[cx-2,cy-3]],'#784451');
+    else rect(cx-2,cy-2,4,4,'#51435c');
+  }
+}
+function tunnelArt(o,t){
+  rect(o.x+5,o.y+10,o.w-10,o.h-10,'#232151');
+  rect(o.x+8,o.y+10,o.w-16,o.h-10,'#5549a6');
+  for(let i=0;i<5;i++)rect(o.x+12+i*11,o.y+15,4,o.h-15,i===1?'#ad90ff':'#7568c6');
+  rect(o.x,o.y,o.w,13,'#252047');
+  rect(o.x+1,o.y+1,o.w-2,3,'#e8d9ff');
+  rect(o.x+3,o.y+4,o.w-6,6,'#b498fa');
+  rect(o.x+25,o.y+31,27,20,'#272448');
+  label('↓',o.x+38,o.y+46,'#f1e2ff',16,'center');
+}
+function archArt(a,t){
+  rect(a.x,a.y,a.w,a.h,'#222344');rect(a.x,a.y+4,a.w,6,t.trim);
+  rect(a.x+4,a.y+11,a.w-8,a.h-17,t.near);
+  for(let i=12;i<a.h-17;i+=22){
+    rect(a.x+4,a.y+i,a.w-8,2,'#ffffff22');
+    for(let j=12;j<a.w-6;j+=26)rect(a.x+j+(i%4)*2,a.y+i+3,2,14,'#ffffff1a');
+  }
+  rect(a.x,a.y+a.h-9,a.w,4,t.light);
+  rect(a.x,a.y+a.h-5,a.w,5,'#16182c');
+  label('DUCK',a.x+a.w/2,a.y+a.h-19,'#f6eaee',12,'center');
+}
+function gateArt(g,t){
+  if(g.open){
+    rect(g.x+2,FLOOR-31,16,31,'#262647');
+    rect(g.x+2,FLOOR-32,16,4,'#8efada');
+    return;
+  }
+  rect(g.x-9,FLOOR-126,39,126,'#211e3d');
+  rect(g.x-5,FLOOR-124,32,5,t.accent);
+  for(let i=12;i<119;i+=15)rect(g.x-3,FLOOR-125+i,26,4,i%2?'#b8a3f0':'#6555a5');
+  rect(g.x+5,0,11,FLOOR-126,'#cab6ff37');
+  rect(g.x+9,0,4,FLOOR-126,'#eddfff64');
+  circle(g.x+10,FLOOR-151,17,'#211b3e');
+  circle(g.x+10,FLOOR-151,14,t.accent);
+  label('?',g.x+10,FLOOR-146,'#292044',16,'center');
+  label('RELAY',g.x+10,FLOOR-178,'#fff0ff',13,'center');
+}
+function coinArt(o,time){
+  const x=o.x,y=o.y+Math.sin(time*.06+o.x*.04)*2;
+  const w=3+Math.abs(Math.sin(time*.055+o.x*.013))*7;
+  polygon([[x-w,y-5],[x-w*.5,y-10],[x+w*.55,y-10],[x+w,y-5],[x+w,y+4],[x+w*.5,y+9],[x-w*.45,y+9],[x-w,y+4]],'#ffb85c');
+  rect(x-w*.45,y-6,w,12,'#ffdf84');rect(x-1,y-5,2,8,'#fff4bd');
+}
+function enemyArt(e,time){
+  const bob=Math.abs(Math.sin(time*.11+e.phase))*2;
+  ctx.save();ctx.translate(Math.round(e.x+e.w/2),Math.round(e.y-bob));ctx.scale(e.dir,1);
+  const foot=Math.sin(time*.18+e.phase)*4;
+  rect(-16+foot,24,12,7,'#2c2445');rect(4-foot,24,12,7,'#2c2445');
+  polygon([[-19,23],[-17,13],[-11,5],[3,2],[12,6],[16,18],[14,25]],'#277b70');
+  polygon([[-16,18],[-11,8],[2,5],[10,10],[12,20]],'#8fe2b3');
+  rect(-10,12,16,4,'#52ad92');rect(8,12,13,13,'#cf82aa');
+  rect(16,15,3,4,'#281c39');rect(-15,21,23,4,'#174558');
+  ctx.restore();
+}
+function projectileArt(o){
+  rect(o.x-10*Math.sign(o.vx),o.y+4,21,3,'#9df6dd8c');
+  rect(o.x,o.y+2,o.w,9,'#245866');
+  rect(o.x+3,o.y,o.w-6,12,'#66c9ab');
+  rect(o.x+6,o.y+2,o.w-10,4,'#b9ffe1');
+}
+function playerArt(p,t){
+  if(state.mode==='play'&&p.immune>0&&p.immune%12<4)return;
+  const duck=p.h===DUCK, h=p.h;
+  ctx.save();
+  ctx.translate(Math.round(p.x+p.w/2),Math.round(p.y));
+  ctx.scale(p.facing,1);
+  const speed=Math.abs(p.vx), walk=p.ground&&speed>.4?Math.sin(t*.32)*4:0;
+  const hood=duck?0:1;
+  polygon([[-8,hood+11],[-22-speed*.6,hood+14],[-18-speed*.6,hood+23],[-6,hood+21]],'#ffa55c');
+  if(!duck){
+    rect(-11+walk,30,8,7,'#a69cf8');rect(3-walk,29,8,8,'#7064d7');
+    rect(-14+walk,36,13,4,'#150f34');rect(1-walk,36,13,4,'#150f34');
+    rect(-10,17,21,16,'#665bd1');rect(-7,21,14,9,'#bdb0ff');rect(-5,23,6,4,'#ffe47c');
+    rect(7,19,9+(p.throwClock>13?9:0),7,'#f4b377');
+  }else{
+    rect(-15,h-9,28,9,'#7364d9');rect(-14,h-4,29,4,'#251b49');
+    rect(7,10,13,5,'#f4b377');
+  }
+  polygon([[-12,hood+5],[-7,hood],[8,hood],[14,hood+5],[14,hood+13],[9,hood+17],[-10,hood+17],[-14,hood+12]],'#dbd2ff');
+  rect(-8,hood+1,12,3,'#fff1d5');
+  rect(-2,hood+6,17,8,'#272947');rect(5,hood+8,7,3,'#9df9e5');
+  rect(-14,hood+7,5,6,'#f9a360');
+  if(p.shield){
+    ctx.strokeStyle='#96f8dcbb';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,h*.51,22,h*.57+6,0,0,Math.PI*2);ctx.stroke();
+    rect(-18,2,2,3,'#bcfff1');rect(17,h-2,2,3,'#bcfff1');
+  }
+  if(p.spring>0)rect(-7,h-3,14,2,'#ffd88a');
+  ctx.restore();
+}
+function bossArt(b,t){
+  if(!b.active&&state.camera+W<b.x-40)return;
+  if(b.health===0&&b.dead<22)return;
+  const x=b.x,y=b.y-Math.abs(Math.sin(t*.09))*3+(b.health===0?(95-b.dead)*.65:0);
+  ctx.save();ctx.translate(Math.round(x),Math.round(y));
+  if(b.hit>0&&b.hit%9<4)ctx.globalAlpha=.55;
+  rect(4,82,31,20,'#241d37');rect(64,82,34,20,'#241d37');
+  for(let i=0;i<3;i++){
+    rect(6+i*9,91,4,4,'#986b89');rect(68+i*9,91,4,4,'#986b89');
+  }
+  polygon([[2,64],[2,28],[15,11],[33,11],[42,0],[80,0],[98,18],[100,76],[88,94],[27,94],[13,82]],'#6c3b55');
+  polygon([[7,36],[18,19],[35,18],[45,6],[77,6],[92,20],[95,70],[84,84],[25,84],[12,71]],'#bc6464');
+  rect(17,26,63,27,'#211f38');
+  rect(22,30,8,17,'#f9a56f');rect(36,30,10,17,'#ffd081');
+  rect(52,30,10,17,'#ffd081');rect(68,30,7,17,'#f9a56f');
+  rect(21,60,55,16,'#4e2c4d');
+  for(let i=0;i<3;i++){
+    const lit=i<b.health;
+    rect(28+i*15,63,8,8,lit?'#ffe990':'#855d7c');
+  }
+  polygon([[80,18],[96,26],[107,43],[108,65],[97,71],[85,62],[84,45]],'#6a4261');
+  rect(88,39,16,8,'#f3b08d');rect(93,51,12,13,'#392644');
+  rect(4,61,12,6,'#ffac84');
+  if(b.health>0&&!b.open){
+    ctx.strokeStyle='#d4affeab';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(53,48,65,63,0,0,Math.PI*2);ctx.stroke();
+    rect(13,-15,9,4,'#f4c1ff');rect(94,90,8,4,'#f4c1ff');
+  }
+  if(b.health>0)label(b.open?'SHIELD DOWN':'KILN WARDEN',53,-18,b.open?'#a6ffe2':'#fff0f2',13,'center');
+  ctx.restore();
+}
+function sceneDraw(){
+  const zone=scene(), p=state.player, themeIndex=state.room?3:state.stage, theme=THEMES[themeIndex];
+  sunset(theme,themeIndex);
+  const camera=Math.round(state.camera);
+  const visible=o=>o.x+(o.w||20)>=camera-140&&o.x<camera+W+140;
+  ctx.save();ctx.translate(-camera,0);
+  rect(camera,FLOOR,W,100,themeIndex===2?'#312037':'#181935');
+  rect(camera,FLOOR+62,W,38,themeIndex===2?'#56283f':'#222049');
+  for(const f of zone.floors)if(visible(f))floorArt(f,theme);
+  for(const s of zone.signs){
+    const [x,txt]=s;if(x<camera-140||x>camera+W+140)continue;
+    rect(x-2,FLOOR-30,4,30,'#251d39');
+    ctx.font='800 12px system-ui';const sw=Math.max(62,ctx.measureText(txt).width+18);
+    rect(x-sw/2,FLOOR-46,sw,21,'#272247');rect(x-sw/2,FLOOR-46,sw,2,theme.accent);
+    label(txt,x,FLOOR-31,'#f7edff',12,'center');
+  }
+  for(const b of zone.blocks)if(!b.broken&&visible(b))blockArt(b,theme);
+  for(const a of zone.arches)if(visible(a))archArt(a,theme);
+  for(const t of zone.tunnels)if(visible(t))tunnelArt(t,theme);
+  for(const g of zone.gates)if(visible(g))gateArt(g,theme);
+  for(const o of zone.coins)if(!o.taken&&visible(o))coinArt(o,state.time);
+  for(const e of zone.enemies)if(!e.dead&&visible(e))enemyArt(e,state.time);
+  if(zone.portal){
+    const x=zone.portal;
+    rect(x-14,FLOOR-96,73,96,'#231a3d');
+    rect(x-14,FLOOR-96,73,8,theme.accent);
+    rect(x-7,FLOOR-76,59,76,'#342b61');
+    for(let i=0;i<7;i++){
+      const v=Math.sin(state.time*.025+i)*.5+.5;
+      ctx.globalAlpha=.25+v*.55;rect(x+1+i*6,FLOOR-66,3,65,theme.accent);
+    }
+    ctx.globalAlpha=1;
+    label(zone===state.room?'SURFACE':'NEXT STAGE',x+23,FLOOR-108,'#f4eeff',13,'center');
+  }
+  if(zone.boss)bossArt(zone.boss,state.time);
+  for(const o of state.projectiles)projectileArt(o);
+  for(const f of state.bolts){
+    rect(f.x-12*Math.sign(f.vx),f.y+5,32,3,'#ffc0a699');
+    rect(f.x,f.y+1,f.w,11,'#ff855d');rect(f.x+5,f.y+3,f.w-10,6,'#fff1aa');
+  }
+  playerArt(p,state.time);
+  for(const b of state.particles){ctx.globalAlpha=Math.min(1,b.life/13);rect(b.x,b.y,b.s,b.s,b.color);}
+  ctx.globalAlpha=1;
+  if(state.room===null&&zone.boss?.active&&p.x>zone.arena){
+    const t=zone.boss.health;
+    rect(camera+W-178,17,158,30,'#16142de8');
+    label('WARDEN',camera+W-169,36,'#ffe0e7',11);
+    for(let i=0;i<3;i++)rect(camera+W-105+i*24,25,18,12,i<t?'#ff9a86':'#524861');
+  }
+  ctx.restore();
+  if(state.tunnelHint&&state.mode==='play'){
+    const x=clamp(p.x-camera-39,8,W-122);
+    rect(x,p.y-34,120,23,'#231f43');
+    label('↓  Enter tunnel',x+10,p.y-18,'#fff1ff',12);
+  }
+}
+let last=0, accumulated=0;
+const frameMs=1000/60;
+function frame(now){
+  if(!last)last=now;
+  accumulated=Math.min(70,accumulated+now-last);
+  last=now;
+  while(accumulated>=frameMs){step();accumulated-=frameMs;}
+  sceneDraw();
+  requestAnimationFrame(frame);
+}
+newRun();
+$('toast').hidden=true;
+menu('menu');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
